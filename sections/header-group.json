@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:sections.header.name",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "canna",
+        "logo_text_size": 30,
+        "logo_image_width": 100,
+        "show_brand_dot": true,
+        "menu": "main-menu",
+        "age_badge_text": "21+",
+        "show_age_badge": true,
+        "bag_label": "Bag",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}
