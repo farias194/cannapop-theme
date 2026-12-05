@@ -140,22 +140,25 @@
   padding-inline-end: 46%;
 }
 
-.hero__blocks > .block-heading,
-.hero__blocks > .block-text,
-.hero__blocks > .spec-bar {
+/* Theme blocks are wrapped in <div class="shopify-block"> by the theme editor,
+   so the wrapper — not the inner element — is the flex item and positioned box. */
+.hero__blocks > .shopify-block {
   position: relative;
   z-index: 1;
   flex: 0 0 100%;
 }
 
-.hero__blocks > .button {
-  position: relative;
-  z-index: 1;
+.hero__blocks > .shopify-block:has(> .button) {
   flex: 0 0 auto;
 }
 
-.hero__blocks > .block-text {
-  flex: 0 0 100%;
+.hero__blocks > .shopify-block > .button,
+.hero__blocks > .button {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__blocks > .shopify-block > .block-text {
   max-width: 100%;
 }
 
@@ -167,7 +170,7 @@
   font-size: var(--hero-heading-size);
 }
 
-.hero__blocks > .spec-bar {
+.hero__blocks > .shopify-block:has(> .spec-bar) {
   margin-block-start: var(--space-sm);
 }
 
@@ -212,27 +215,40 @@
   transform: rotate(-3deg);
 }
 
-.hero__blocks > .can-3d {
+.hero__blocks > .shopify-block:has(> .can-3d) {
   position: absolute;
   top: 50%;
   right: 4%;
   z-index: 2;
-  display: block;
-  height: min(var(--can-height), 66svh);
   transform: translateY(-50%) rotate(-2deg);
 }
 
-.hero__blocks > .badge {
+.hero__blocks > .shopify-block:has(> .can-3d) > .can-3d {
+  display: block;
+  height: min(var(--can-height), 66svh);
+}
+
+/* Browsers without :has() keep the can in the flow, but visible and sized. */
+@supports not selector(:has(*)) {
+  .hero__blocks > .can-3d {
+    position: relative;
+    display: block;
+    height: min(var(--can-height), 66svh);
+    margin-block: var(--space-lg);
+  }
+}
+
+.hero__blocks > .shopify-block:has(> .badge) {
   position: absolute;
   z-index: 3;
 }
 
-.hero__blocks > .badge--sticker {
+.hero__blocks > .shopify-block:has(> .badge--sticker) {
   right: 26%;
   bottom: 10%;
 }
 
-.hero__blocks > .badge--seal {
+.hero__blocks > .shopify-block:has(> .badge--seal) {
   right: 2%;
   top: 2%;
 }
@@ -314,7 +330,7 @@
     padding-inline-end: 0;
   }
 
-  .hero--flip .hero__blocks > .can-3d {
+  .hero--flip .hero__blocks > .shopify-block:has(> .can-3d) {
     left: 4%;
     right: auto;
     transform: translateY(-50%) rotate(2deg);
@@ -325,12 +341,12 @@
     right: auto;
   }
 
-  .hero--flip .hero__blocks > .badge--sticker {
+  .hero--flip .hero__blocks > .shopify-block:has(> .badge--sticker) {
     left: 24%;
     right: auto;
   }
 
-  .hero--flip .hero__blocks > .badge--seal {
+  .hero--flip .hero__blocks > .shopify-block:has(> .badge--seal) {
     left: 2%;
     right: auto;
   }
@@ -350,27 +366,30 @@
     display: none;
   }
 
-  .hero__blocks > .block-heading,
-  .hero__blocks > .block-text,
-  .hero__blocks > .spec-bar {
+  .hero__blocks > .shopify-block:has(> .block-heading),
+  .hero__blocks > .shopify-block:has(> .block-text),
+  .hero__blocks > .shopify-block:has(> .spec-bar) {
     margin-block-end: var(--space-md);
   }
 
-  .hero__blocks > .button {
+  .hero__blocks > .shopify-block:has(> .button) {
     margin-block-end: var(--space-sm);
     margin-inline-end: var(--space-xs);
   }
 
-  .hero__blocks > .can-3d {
+  .hero__blocks > .shopify-block:has(> .can-3d) {
     position: relative;
     top: auto;
     right: auto;
     left: auto;
+    margin-block: var(--space-lg);
+    transform: none;
+  }
+
+  .hero__blocks > .shopify-block:has(> .can-3d) > .can-3d {
     display: block;
     height: min(var(--can-height), 46svh);
     margin-inline: auto;
-    margin-block: var(--space-lg);
-    transform: none;
   }
 
   .hero__blocks > .can-3d::before {
@@ -383,7 +402,7 @@
     transform: rotate(var(--hero-ellipse-rotation)) scale(var(--hero-ellipse-scale));
   }
 
-  .hero__blocks > .badge {
+  .hero__blocks > .shopify-block:has(> .badge) {
     position: relative;
     inset: auto;
     margin-block-start: var(--space-sm);

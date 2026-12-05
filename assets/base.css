@@ -717,6 +717,7 @@ h6 em,
 /* ---------- 3D can block ---------- */
 
 .can-3d {
+  display: block;
   position: relative;
   width: auto;
   height: min(var(--can-height, 70svh), 70svh);

@@ -5,9 +5,13 @@ class RevealGroup extends HTMLElement {
     if (document.documentElement.dataset.animations === 'false') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    // Theme blocks are wrapped in .shopify-block by the theme editor.
     const items = Array.from(
       this.querySelectorAll(
-        ':scope > .block-heading, :scope > .block-text, :scope > .button, :scope > .spec-bar, [data-reveal-target]'
+        ':scope > .block-heading, :scope > .shopify-block > .block-heading, ' +
+          ':scope > .block-text, :scope > .shopify-block > .block-text, ' +
+          ':scope > .button, :scope > .shopify-block > .button, ' +
+          ':scope > .spec-bar, :scope > .shopify-block > .spec-bar, [data-reveal-target]'
       )
     );
 
