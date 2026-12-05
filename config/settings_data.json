@@ -1,5 +1,175 @@
 {
-  "current": "Cannapop",
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#153304",
+          "heading": "#DAF93F",
+          "body": "#DAF93F",
+          "accent": "#F76437",
+          "button_background": "#DAF93F",
+          "button_label": "#153304",
+          "outline": "#DAF93F",
+          "decoration": "#F76437",
+          "divider": "#DAF93F",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#ED435A",
+          "heading": "#DAF93F",
+          "body": "#DAF93F",
+          "accent": "#DAF93F",
+          "button_background": "#DAF93F",
+          "button_label": "#153304",
+          "outline": "#DAF93F",
+          "decoration": "#DAF93F",
+          "divider": "#DAF93F",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#9900FF",
+          "heading": "#DAF93F",
+          "body": "#DAF93F",
+          "accent": "#DAF93F",
+          "button_background": "#DAF93F",
+          "button_label": "#153304",
+          "outline": "#DAF93F",
+          "decoration": "#DAF93F",
+          "divider": "#DAF93F",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#ED435A",
+          "heading": "#6B3E29",
+          "body": "#DAF93F",
+          "accent": "#DAF93F",
+          "button_background": "#DAF93F",
+          "button_label": "#153304",
+          "outline": "#DAF93F",
+          "decoration": "#DAF93F",
+          "divider": "#DAF93F",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#73C9D0",
+          "heading": "#DAF93F",
+          "body": "#DAF93F",
+          "accent": "#DAF93F",
+          "button_background": "#153304",
+          "button_label": "#DAF93F",
+          "outline": "#153304",
+          "decoration": "#DAF93F",
+          "divider": "#DAF93F",
+          "focus": "#153304",
+          "background_gradient": ""
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#F76437",
+          "heading": "#FFFFFF",
+          "body": "#153304",
+          "accent": "#FFC5C5",
+          "button_background": "#153304",
+          "button_label": "#DAF93F",
+          "outline": "#153304",
+          "decoration": "#FFC5C5",
+          "divider": "#153304",
+          "focus": "#153304",
+          "background_gradient": ""
+        }
+      },
+      "scheme-7": {
+        "settings": {
+          "background": "#2A2A2B",
+          "heading": "#DAF93F",
+          "body": "#C6CCC0",
+          "accent": "#3C8614",
+          "button_background": "#3C8614",
+          "button_label": "#FFFFFF",
+          "outline": "#3C8614",
+          "decoration": "#3C8614",
+          "divider": "#3A3A3A",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      },
+      "scheme-8": {
+        "settings": {
+          "background": "#153304",
+          "heading": "#DAF93F",
+          "body": "#DAF93F",
+          "accent": "#DAF93F",
+          "button_background": "#DAF93F",
+          "button_label": "#153304",
+          "outline": "#DAF93F",
+          "decoration": "#DAF93F",
+          "divider": "#DAF93F",
+          "focus": "#DAF93F",
+          "background_gradient": ""
+        }
+      }
+    },
+    "brand_dot_color": "#D9D9D9",
+    "ink_color": "#111111",
+    "favicon": "",
+    "share_image": "",
+    "use_custom_heading_font": true,
+    "type_header_font": "fraunces_n8",
+    "heading_weight": 900,
+    "heading_line_height": 0.9,
+    "display_line_height": 0.8,
+    "heading_letter_spacing": "-0.032",
+    "heading_text_transform": "none",
+    "heading_variation": "\"SOFT\" 100, \"WONK\" 1, \"opsz\" 144",
+    "heading_scale": 100,
+    "type_body_font": "poppins_n4",
+    "body_size": 15,
+    "body_line_height": 1.6,
+    "body_weight": 400,
+    "page_width": 1480,
+    "page_padding_min": 20,
+    "page_padding_max": 72,
+    "space_unit": 4,
+    "section_padding_top": 80,
+    "section_padding_bottom": 96,
+    "grid_gap": 24,
+    "nav_height": 64,
+    "button_radius": 4,
+    "pill_radius": 100,
+    "card_radius": 0,
+    "input_radius": 4,
+    "border_width": 1,
+    "focus_ring_width": 2,
+    "focus_ring_style": "solid",
+    "shadow_intensity": 45,
+    "nav_blur": 14,
+    "animations_enabled": true,
+    "reveal_on_scroll": true,
+    "grain_enabled": true,
+    "grain_opacity": 4.5,
+    "easing_preset": "standard",
+    "age_gate_enabled": false,
+    "age_gate_heading": "Are you 21 or older?",
+    "age_gate_text": "<p>You must be of legal age to enter this store. Please confirm you are 21 or older.</p>",
+    "age_gate_accept": "Yes, I’m 21 or older",
+    "age_gate_decline": "No, take me back",
+    "age_gate_redirect": "",
+    "age_gate_remember": true,
+    "age_gate_scheme": "scheme-8"
+  },
   "presets": {
     "Cannapop": {
       "color_schemes": {
