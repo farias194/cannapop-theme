@@ -1,0 +1,139 @@
+{%- liquid
+  assign texture = block.settings.texture
+  assign fallback = block.settings.fallback
+  assign alt_text = block.settings.alt | default: fallback.alt
+  if texture != blank
+    assign texture_url = texture | image_url: width: 1000
+  else
+    assign texture_url = 'can-texture.webp' | asset_url
+  endif
+  if fallback != blank
+    assign fallback_url = fallback | image_url: width: 800
+    assign fallback_width = fallback.width
+    assign fallback_height = fallback.height
+  else
+    assign fallback_url = 'can-fallback.png' | asset_url
+    assign fallback_width = 389
+    assign fallback_height = 668
+  endif
+-%}
+<can-3d
+  class="can-3d"
+  style="--can-height: {{ block.settings.height }}px;"
+  data-texture="{{ texture_url }}"
+  data-spin="{{ block.settings.intro_spin }}"
+  data-drag="{{ block.settings.drag }}"
+  data-yaw="{{ block.settings.base_yaw }}"
+  data-pitch="{{ block.settings.pitch }}"
+  data-spin-duration="{{ block.settings.spin_duration }}"
+  data-spin-amount="{{ block.settings.spin_amount }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.glow -%}
+    <span class="can-3d__glow" aria-hidden="true"></span>
+  {%- endif -%}
+  <canvas class="can-3d__canvas" aria-hidden="true"></canvas>
+  <img
+    class="can-3d__fallback"
+    src="{{ fallback_url }}"
+    {% if fallback != blank %}
+      srcset="{{ fallback | image_url: width: 400 }} 400w, {{ fallback | image_url: width: 800 }} 800w"
+      sizes="(min-width: 980px) 50vw, 100vw"
+    {% endif %}
+    width="{{ fallback_width }}"
+    height="{{ fallback_height }}"
+    alt="{{ alt_text | escape }}"
+    loading="eager"
+  >
+</can-3d>
+
+{% schema %}
+{
+  "name": "t:blocks.can_3d.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "texture",
+      "label": "t:blocks.can_3d.settings.texture.label",
+      "info": "t:blocks.can_3d.settings.texture.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback",
+      "label": "t:blocks.can_3d.settings.fallback.label",
+      "info": "t:blocks.can_3d.settings.fallback.info"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blocks.can_3d.settings.alt.label",
+      "default": "Silver can of Cannapop sparkling soda"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "min": 220,
+      "max": 760,
+      "step": 10,
+      "unit": "px",
+      "label": "t:blocks.can_3d.settings.height.label",
+      "default": 560
+    },
+    {
+      "type": "checkbox",
+      "id": "intro_spin",
+      "label": "t:blocks.can_3d.settings.intro_spin.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "spin_duration",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "unit": "s",
+      "label": "t:blocks.can_3d.settings.spin_duration.label",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "spin_amount",
+      "min": 0.2,
+      "max": 3.1,
+      "step": 0.1,
+      "label": "t:blocks.can_3d.settings.spin_amount.label",
+      "default": 0.9
+    },
+    {
+      "type": "checkbox",
+      "id": "drag",
+      "label": "t:blocks.can_3d.settings.drag.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "base_yaw",
+      "min": -3.1,
+      "max": 3.1,
+      "step": 0.1,
+      "label": "t:blocks.can_3d.settings.base_yaw.label",
+      "default": -0.4
+    },
+    {
+      "type": "range",
+      "id": "pitch",
+      "min": -0.5,
+      "max": 0.5,
+      "step": 0.1,
+      "label": "t:blocks.can_3d.settings.pitch.label",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "glow",
+      "label": "t:blocks.can_3d.settings.glow.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,280 @@
+<section class="cart-page color-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <header class="cart-page__header">
+      <p class="cart-page__eyebrow">{{ 'cart.title' | t }}</p>
+      <h1 class="cart-page__title">{{ 'cart.title' | t }}</h1>
+    </header>
+
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart -%}
+        <div class="cart-page__items">
+          {%- for item in cart.items -%}
+            <div class="cart-page__item">
+              <a class="cart-page__media" href="{{ item.url }}">
+                {%- if item.image != blank -%}
+                  <img
+                    src="{{ item.image | image_url: width: 300 }}"
+                    width="{{ item.image.width }}"
+                    height="{{ item.image.height }}"
+                    alt="{{ item.image.alt | default: item.product_title | escape }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </a>
+
+              <div class="cart-page__info">
+                <div class="cart-page__item-head">
+                  <div>
+                    <a class="cart-page__item-title" href="{{ item.url }}">{{ item.product_title }}</a>
+                    {%- if item.variant.title != 'Default Title' -%}
+                      <p class="cart-page__variant">{{ item.variant.title }}</p>
+                    {%- endif -%}
+                  </div>
+                  <p class="cart-page__line-price">{{ item.final_line_price | money }}</p>
+                </div>
+
+                <div class="cart-page__item-actions">
+                  <div class="cart-page__quantity">
+                    <label class="visually-hidden" for="CartQty-{{ item.key }}">{{ 'general.quantity' | t }}</label>
+                    <input
+                      id="CartQty-{{ item.key }}"
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      inputmode="numeric"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <a class="cart-page__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-page__footer">
+          <div class="cart-page__subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-page__note">{{ 'cart.note' | t }}</p>
+          <div class="cart-page__actions">
+            <button class="button button--ghost" type="submit" name="update">{{ 'general.update' | t }}</button>
+            <button class="button button--lime" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </div>
+      {%- endform -%}
+    {%- else -%}
+      <div class="cart-page__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="button button--lime" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.cart-page {
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--section-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.cart-page__header {
+  margin-block-end: var(--space-xl);
+}
+
+.cart-page__eyebrow {
+  margin-block-end: var(--space-sm);
+  color: var(--color-text-subtle);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.cart-page__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-lg);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+}
+
+.cart-page__items {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-page__item {
+  display: grid;
+  grid-template-columns: calc(var(--space-3xl) * 1.5) minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.cart-page__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 389 / 668;
+  border-radius: var(--radius-button);
+  background: var(--color-surface-soft);
+}
+
+.cart-page__media img,
+.cart-page__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cart-page__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.cart-page__item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.cart-page__item-title {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-body);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: 1.2;
+}
+
+.cart-page__variant {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.cart-page__line-price {
+  color: var(--color-body);
+  font-size: var(--type-body);
+  white-space: nowrap;
+}
+
+.cart-page__item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.cart-page__quantity input {
+  width: calc(var(--space-3xl) * 1.5);
+  padding: var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+}
+
+.cart-page__remove {
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-transform: uppercase;
+}
+
+.cart-page__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.cart-page__subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-heading);
+  font-size: var(--type-body);
+}
+
+.cart-page__subtotal > span:last-child {
+  font-family: var(--font-heading);
+  font-size: var(--type-price);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: 1;
+}
+
+.cart-page__note {
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+}
+
+.cart-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+}
+
+.cart-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-2xl);
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+}
+
+@media (min-width: 760px) {
+  .cart-page__item {
+    grid-template-columns: calc(var(--space-3xl) * 2.5) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .cart-page__items {
+    max-width: 900px;
+  }
+
+  .cart-page__footer {
+    max-width: 420px;
+    margin-inline-start: auto;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_cart.settings.color_scheme.label",
+      "default": "scheme-8"
+    }
+  ]
+}
+{% endschema %}

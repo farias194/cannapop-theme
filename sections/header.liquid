@@ -1,0 +1,531 @@
+{%- liquid
+  assign logo = section.settings.logo
+  assign menu_links = section.settings.menu.links
+-%}
+<header-nav
+  class="header color-{{ section.settings.color_scheme }}"
+  role="banner"
+  data-cart-label="{{ section.settings.bag_label | escape }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="header__pill">
+    <a class="header__logo" href="{{ routes.root_url }}">
+      {%- if logo != blank -%}
+        <img
+          class="header__logo-image"
+          src="{{ logo | image_url: width: 400 }}"
+          srcset="{{ logo | image_url: width: 200 }} 200w, {{ logo | image_url: width: 400 }} 400w"
+          sizes="{{ section.settings.logo_image_width }}px"
+          width="{{ logo.width }}"
+          height="{{ logo.height }}"
+          alt="{{ logo.alt | default: section.settings.logo_text | escape }}"
+          style="width: {{ section.settings.logo_image_width }}px;"
+          loading="eager"
+        >
+      {%- else -%}
+        <span class="header__logo-text" style="--logo-size: {{ section.settings.logo_text_size }}px;">
+          {{- section.settings.logo_text -}}
+        </span>
+      {%- endif -%}
+      {%- if section.settings.show_brand_dot -%}
+        <span class="dot header__brand-dot" aria-hidden="true"></span>
+      {%- endif -%}
+    </a>
+
+    {%- if menu_links != blank -%}
+      <nav class="header__nav" aria-label="{{ 'general.menu' | t }}">
+        <ul class="header__nav-list">
+          {%- for link in menu_links -%}
+            <li>
+              <a
+                class="header__nav-link"
+                href="{{ link.url }}"
+                {% if link.active %}aria-current="page"{% endif %}
+              >
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="header__actions">
+      {%- if section.settings.show_age_badge and section.settings.age_badge_text != blank -%}
+        <span class="header__age">{{ section.settings.age_badge_text }}</span>
+      {%- endif -%}
+
+      <a
+        class="header__bag"
+        href="{{ routes.cart_url }}"
+        data-cart-drawer-toggle
+        data-cart-label="{{ section.settings.bag_label | escape }}"
+        aria-label="{{ section.settings.bag_label | escape }} ({{ cart.item_count }})"
+        aria-haspopup="dialog"
+        aria-controls="CartDrawer"
+      >
+        {% render 'icon', name: 'bag' %}
+        <span class="header__bag-label">{{ section.settings.bag_label }}</span>
+        <span class="header__bag-count" data-cart-count aria-live="polite">{{ cart.item_count }}</span>
+      </a>
+
+      {%- if menu_links != blank -%}
+        <button
+          type="button"
+          class="header__menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="MenuDrawer-{{ section.id }}"
+          aria-label="{{ 'general.menu' | t }}"
+        >
+          {% render 'icon', name: 'menu' %}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if menu_links != blank -%}
+    <div
+      class="header__drawer"
+      id="MenuDrawer-{{ section.id }}"
+      data-menu-drawer
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'general.menu' | t }}"
+      aria-hidden="true"
+      inert
+    >
+      <div class="header__drawer-top">
+        <span class="header__drawer-eyebrow">{{ 'general.menu' | t }}</span>
+        <button
+          type="button"
+          class="header__drawer-close"
+          data-menu-close
+          aria-label="{{ 'general.close' | t }}"
+        >
+          {% render 'icon', name: 'close' %}
+        </button>
+      </div>
+
+      <nav class="header__drawer-nav" aria-label="{{ 'general.menu' | t }}">
+        <ul class="header__drawer-list">
+          {%- for link in menu_links -%}
+            <li>
+              <a
+                class="header__drawer-link"
+                href="{{ link.url }}"
+                {% if link.active %}aria-current="page"{% endif %}
+              >
+                {{ link.title }}
+              </a>
+              {%- if link.links != blank -%}
+                <ul class="header__drawer-submenu">
+                  {%- for child_link in link.links -%}
+                    <li>
+                      <a
+                        class="header__drawer-sublink"
+                        href="{{ child_link.url }}"
+                        {% if child_link.active %}aria-current="page"{% endif %}
+                      >
+                        {{ child_link.title }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="header__drawer-footer">
+        {%- if section.settings.show_age_badge and section.settings.age_badge_text != blank -%}
+          <span class="header__age">{{ section.settings.age_badge_text }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</header-nav>
+
+<script type="module" src="{{ 'nav.js' | asset_url }}"></script>
+
+{% stylesheet %}
+.header {
+  position: fixed;
+  inset-block-start: var(--space-md);
+  inset-inline: 0;
+  z-index: 100;
+  display: block;
+  padding-inline: var(--page-padding);
+  pointer-events: none;
+}
+
+.header__pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--page-width);
+  min-height: var(--nav-height);
+  margin-inline: auto;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  -webkit-backdrop-filter: blur(var(--nav-blur));
+  backdrop-filter: blur(var(--nav-blur));
+  pointer-events: auto;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex: none;
+  color: var(--color-heading);
+}
+
+.header__logo-text {
+  font-family: var(--font-heading);
+  font-size: var(--logo-size, var(--type-lg));
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.header__logo-image {
+  height: auto;
+  max-height: calc(var(--nav-height) - var(--space-sm));
+  object-fit: contain;
+}
+
+.header__brand-dot {
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.header__nav-link {
+  display: inline-block;
+  padding-block: var(--space-3xs);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-nav);
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.header__nav-link:hover {
+  color: var(--color-heading);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-inline-start: auto;
+}
+
+.header__age {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-xl);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-heading);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.header__bag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--space-xl);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-heading);
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.header__bag:hover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-outline);
+}
+
+.header__bag-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--space-lg);
+  height: var(--space-lg);
+  padding-inline: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-button-background);
+  color: var(--color-button-label);
+  font-size: var(--type-tiny);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.header__menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  flex: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-heading);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.header__menu-toggle:hover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-outline);
+}
+
+.header__drawer {
+  display: none;
+}
+
+body.is-menu-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 899px) {
+  .header__drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-lg) var(--page-padding) var(--space-2xl);
+    overflow-y: auto;
+    background: var(--color-background);
+    color: var(--color-body);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .header.is-menu-open .header__drawer {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .header__drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block-end: var(--space-md);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .header__drawer-eyebrow {
+    color: var(--color-text-subtle);
+    font-family: var(--font-body);
+    font-size: var(--type-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .header__drawer-close {
+    display: inline-grid;
+    place-items: center;
+    width: var(--space-xl);
+    height: var(--space-xl);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-pill);
+    color: var(--color-outline);
+  }
+
+  .header__drawer-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header__drawer-link {
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-sm);
+    border-block-end: var(--border-width) solid var(--color-border);
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: var(--type-lg);
+    font-weight: var(--font-heading-weight);
+    font-variation-settings: var(--font-heading-variation);
+    line-height: 1.05;
+    letter-spacing: var(--font-heading-tracking);
+  }
+
+  .header__drawer-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-block: var(--space-xs);
+    padding-inline-start: var(--space-md);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .header__drawer-sublink {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--type-lede);
+    line-height: var(--body-line-height);
+  }
+
+  .header__drawer-footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-lg);
+  }
+}
+
+@media (min-width: 900px) {
+  .header__nav {
+    display: block;
+  }
+
+  .header__menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .header__bag-label {
+    display: none;
+  }
+
+  .header__pill {
+    gap: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__drawer {
+    transition: none;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label",
+      "info": "t:sections.header.settings.logo.info"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:sections.header.settings.logo_text.label",
+      "default": "canna"
+    },
+    {
+      "type": "range",
+      "id": "logo_text_size",
+      "min": 20,
+      "max": 44,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.header.settings.logo_text_size.label",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "logo_image_width",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.header.settings.logo_image_width.label",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand_dot",
+      "label": "t:sections.header.settings.show_brand_dot.label",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "age_badge_text",
+      "label": "t:sections.header.settings.age_badge_text.label",
+      "default": "21+"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_age_badge",
+      "label": "t:sections.header.settings.show_age_badge.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bag_label",
+      "label": "t:sections.header.settings.bag_label.label",
+      "default": "Bag"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.header.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.presets.name"
+    }
+  ]
+}
+{% endschema %}
