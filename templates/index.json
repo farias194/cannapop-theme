@@ -1,21 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "heading_size": "xl",
-        "layout_flip": false,
-        "min_height": 100,
-        "ellipse_color": "#F76437",
-        "ellipse_scale": 100,
-        "ellipse_rotation": -7,
-        "show_swoosh": true,
-        "show_foot": true,
-        "footnote": "Small batches. Big feelings. 21+ only, obviously.",
-        "scroll_label": "Scroll to sip",
-        "scroll_link": "#shop"
-      },
       "blocks": {
         "hero_1": {
           "type": "heading",
@@ -30,7 +25,7 @@
         "hero_2": {
           "type": "heading",
           "settings": {
-            "heading": "Pop Open a New<br>State of <em>Mind.</em>",
+            "heading": "Pop Open a New State of <em>Mind.</em>",
             "tag": "h1",
             "style": "display",
             "show_dot": false,
@@ -110,7 +105,7 @@
             "value": "",
             "suffix": "",
             "rotation": -4,
-            "size": 86,
+            "size": 84,
             "rotate_ring": true
           }
         },
@@ -126,7 +121,7 @@
             "value": "5",
             "suffix": "MG",
             "rotation": 9,
-            "size": 86,
+            "size": 84,
             "rotate_ring": true
           }
         }
@@ -141,18 +136,24 @@
         "hero_7",
         "hero_8",
         "hero_9"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading_size": "xl",
+        "layout_flip": false,
+        "min_height": 100,
+        "ellipse_color": "#F76437",
+        "ellipse_scale": 100,
+        "ellipse_rotation": -7,
+        "show_swoosh": true,
+        "show_foot": true,
+        "footnote": "Small batches. Big feelings. 21+ only, obviously.",
+        "scroll_label": "Scroll to sip",
+        "scroll_link": "#shop"
+      }
     },
     "hero_marquee": {
       "type": "marquee",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "speed": 38,
-        "direction": "normal",
-        "separator": "star",
-        "pause_on_hover": true,
-        "padding_block": 12
-      },
       "blocks": {
         "hero_marquee_1": {
           "type": "text",
@@ -198,17 +199,18 @@
         "hero_marquee_4",
         "hero_marquee_5",
         "hero_marquee_6"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "speed": 38,
+        "direction": "normal",
+        "separator": "star",
+        "pause_on_hover": true,
+        "padding_block": 12
+      }
     },
     "featured_product": {
       "type": "featured-product",
-      "settings": {
-        "color_scheme": "scheme-2",
-        "art_height": 620,
-        "padding_top": 100,
-        "padding_bottom": 110,
-        "product": ""
-      },
       "blocks": {
         "product_1": {
           "type": "eyebrow",
@@ -220,7 +222,7 @@
         "product_2": {
           "type": "title",
           "settings": {
-            "heading": "Cucumber Lime<br><em>Calm</em>",
+            "heading": "Cucumber Lime <em>Calm</em>",
             "tag": "h2"
           }
         },
@@ -247,7 +249,8 @@
           }
         },
         "product_6": {
-          "type": "quantity"
+          "type": "quantity",
+          "settings": {}
         },
         "product_7": {
           "type": "buy_buttons",
@@ -337,15 +340,17 @@
         "product_12",
         "product_13",
         "product_14"
-      ]
+      ],
+      "settings": {
+        "product": "",
+        "color_scheme": "scheme-2",
+        "art_height": 620,
+        "padding_top": 100,
+        "padding_bottom": 112
+      }
     },
     "why": {
       "type": "why-story",
-      "settings": {
-        "color_scheme": "scheme-3",
-        "panel_scroll": 100,
-        "hint_text": "Scroll to explore"
-      },
       "blocks": {
         "why_1": {
           "type": "intro",
@@ -353,7 +358,7 @@
             "chapter": "The why",
             "color_scheme": "scheme-3",
             "eyebrow": "The why",
-            "title": "Give us<br><em>Taste</em>",
+            "title": "Give us <em>Taste</em>",
             "text": "<p>We made our drinks with <em>a lot</em> of love. Keep scrolling — we’ll show you.</p>",
             "side_info": "SPARKLING · THC SODA · EST. 2026"
           }
@@ -364,7 +369,7 @@
             "chapter": "The can",
             "color_scheme": "scheme-3",
             "eyebrow": "The can",
-            "heading": "Cold, crisp,<br><em>unmistakably canna.</em>",
+            "heading": "Cold, crisp, <em>unmistakably canna.</em>",
             "text": "<p>A 355ml hit of silver, chill, and five milligrams of good mood. Crack it, sip it, share it — this is the can that started the whole thing.</p>",
             "spec_1_value": "355",
             "spec_1_label": "ML",
@@ -395,7 +400,7 @@
             "chapter": "Balance",
             "color_scheme": "scheme-4",
             "eyebrow": "Reason 01 — Balance",
-            "heading": "Premium THC,<br><em>Perfectly</em> Balanced",
+            "heading": "Premium THC, <em>Perfectly</em> Balanced",
             "text": "<p>Each sip of Cannapop delivers a smooth, consistent THC experience — no harsh hits, no guessing games. Just chill, the way it should feel.</p>",
             "art": "leaf",
             "image": "",
@@ -418,7 +423,7 @@
             "chapter": "Real stuff",
             "color_scheme": "scheme-5",
             "eyebrow": "Reason 02 — Real stuff",
-            "heading": "Real Ingredients,<br><em>Real</em> Flavor",
+            "heading": "Real Ingredients, <em>Real</em> Flavor",
             "text": "<p>Botanical extracts &amp; natural fruit. We use real fruit flavors, botanical extracts, and no artificial sweeteners. Tastes like soda — feels like zen.</p>",
             "art": "orange",
             "image": "",
@@ -441,32 +446,15 @@
         "why_2",
         "why_3",
         "why_4"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "panel_scroll": 100,
+        "hint_text": "Scroll to explore"
+      }
     },
     "shots": {
       "type": "shots",
-      "settings": {
-        "color_scheme": "scheme-6",
-        "eyebrow": "The mini collection · 2oz",
-        "count": "Three flavors, one mood.",
-        "title": "Shots",
-        "subtitle": "<p><em>for a quick<br>pick me up</em></p>",
-        "aside_text": "<p>Cold-pressed, small-batch, and pocket-sized. A little lift for whenever the mood needs a nudge.</p>",
-        "aside_link_label": "View all collections",
-        "aside_link": "#shop",
-        "heading_size": "xl",
-        "show_bottle": true,
-        "bottle_tag": "2 oz · 5 mg",
-        "bottle_width": 160,
-        "bottle_glow": "#DAF93F",
-        "columns": 3,
-        "gap": 2,
-        "card_padding": 28,
-        "card_min_height": 600,
-        "add_to_cart_label": "Add to bag",
-        "padding_top": 72,
-        "padding_bottom": 72
-      },
       "blocks": {
         "shots_1": {
           "type": "shot",
@@ -521,18 +509,32 @@
         "shots_1",
         "shots_2",
         "shots_3"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-6",
+        "eyebrow": "The mini collection · 2oz",
+        "count": "Three flavors, one mood.",
+        "title": "Shots",
+        "subtitle": "<p><em>for a quick<br>pick me up</em></p>",
+        "aside_text": "<p>Cold-pressed, small-batch, and pocket-sized. A little lift for whenever the mood needs a nudge.</p>",
+        "aside_link_label": "View all collections",
+        "aside_link": "#shop",
+        "heading_size": "xl",
+        "show_bottle": true,
+        "bottle_tag": "2 oz · 5 mg",
+        "bottle_width": 160,
+        "bottle_glow": "#DAF93F",
+        "columns": 3,
+        "gap": 2,
+        "card_padding": 28,
+        "card_min_height": 600,
+        "add_to_cart_label": "Add to bag",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     },
     "shots_marquee": {
       "type": "marquee",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "speed": 30,
-        "direction": "normal",
-        "separator": "star",
-        "pause_on_hover": true,
-        "padding_block": 12
-      },
       "blocks": {
         "shots_marquee_1": {
           "type": "text",
@@ -578,7 +580,15 @@
         "shots_marquee_4",
         "shots_marquee_5",
         "shots_marquee_6"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "speed": 30,
+        "direction": "normal",
+        "separator": "star",
+        "pause_on_hover": true,
+        "padding_block": 12
+      }
     }
   },
   "order": [
