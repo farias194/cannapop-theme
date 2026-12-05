@@ -1,0 +1,1404 @@
+{
+  "settings_schema": {
+    "logo": {
+      "name": "Brand assets",
+      "settings": {
+        "favicon": {
+          "label": "Favicon",
+          "info": "Shown in browser tabs and bookmarks. 32 × 32px PNG recommended."
+        },
+        "share_image": {
+          "label": "Social sharing image",
+          "info": "Used for social previews when a page has no featured image. 1200 × 630px recommended."
+        }
+      }
+    },
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "color_schemes": {
+          "info": "Schemes 1–8 are Hero, Product, Why, Balance, Real, Shots, Footer and Cart. Open a section's Color scheme setting to choose one. Alpha tints are derived automatically. The original art direction uses lime on teal and brown on pink; check WCAG contrast for body copy, or adjust Body text in those schemes."
+        },
+        "background": {
+          "label": "Background"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "body": {
+          "label": "Body text"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "button_background": {
+          "label": "Button background"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "outline": {
+          "label": "Outline / ghost button"
+        },
+        "decoration": {
+          "label": "Decoration / pattern"
+        },
+        "divider": {
+          "label": "Divider"
+        },
+        "focus": {
+          "label": "Focus ring"
+        },
+        "brand_dot_color": {
+          "label": "Brand dot color"
+        },
+        "ink_color": {
+          "label": "Ink color",
+          "info": "Used for shadows, scrims and the leaf art default."
+        },
+        "background_gradient": {
+          "label": "Background gradient"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "heading_header": {
+          "content": "Heading font"
+        },
+        "use_custom_heading_font": {
+          "label": "Use self-hosted Fraunces",
+          "info": "Keeps the demo's variable SOFT/WONK axes. Turn off to use the Shopify font picker below."
+        },
+        "type_header_font": {
+          "label": "Shopify heading font",
+          "info": "Used only when the self-hosted Fraunces toggle is off."
+        },
+        "heading_weight": {
+          "label": "Heading weight"
+        },
+        "heading_line_height": {
+          "label": "Heading line height"
+        },
+        "display_line_height": {
+          "label": "Display line height",
+          "info": "Used for XL and hero headings."
+        },
+        "heading_letter_spacing": {
+          "label": "Heading tracking",
+          "info": "Enter a decimal em value, for example -0.032. This controls the tracking of display headings."
+        },
+        "heading_text_transform": {
+          "label": "Heading case",
+          "options": {
+            "none": "As typed",
+            "uppercase": "Uppercase",
+            "capitalize": "Capitalize"
+          }
+        },
+        "heading_variation": {
+          "label": "Heading variation settings",
+          "info": "CSS font-variation-settings for variable heading fonts. Ignored by non-variable fonts."
+        },
+        "heading_scale": {
+          "label": "Heading scale"
+        },
+        "body_header": {
+          "content": "Body font"
+        },
+        "type_body_font": {
+          "label": "Body font"
+        },
+        "body_size": {
+          "label": "Body size"
+        },
+        "body_line_height": {
+          "label": "Body line height"
+        },
+        "body_weight": {
+          "label": "Body weight"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Page max width"
+        },
+        "page_padding_min": {
+          "label": "Page side padding — minimum"
+        },
+        "page_padding_max": {
+          "label": "Page side padding — maximum"
+        },
+        "space_unit": {
+          "label": "Spacing unit",
+          "info": "Scales component spacing and the focus offset. Section padding, page padding and grid gap have their own controls."
+        },
+        "section_padding_top": {
+          "label": "Section padding top"
+        },
+        "section_padding_bottom": {
+          "label": "Section padding bottom"
+        },
+        "grid_gap": {
+          "label": "Grid gap"
+        },
+        "nav_height": {
+          "label": "Navigation height"
+        }
+      }
+    },
+    "shape": {
+      "name": "Shape & elevation",
+      "settings": {
+        "button_radius": {
+          "label": "Button radius"
+        },
+        "pill_radius": {
+          "label": "Pill radius"
+        },
+        "card_radius": {
+          "label": "Card radius"
+        },
+        "input_radius": {
+          "label": "Input radius"
+        },
+        "border_width": {
+          "label": "Border width"
+        },
+        "focus_ring_width": {
+          "label": "Focus ring width"
+        },
+        "focus_ring_style": {
+          "label": "Focus ring style",
+          "options": {
+            "solid": "Solid",
+            "dashed": "Dashed",
+            "double": "Double"
+          }
+        },
+        "shadow_intensity": {
+          "label": "Shadow intensity"
+        },
+        "nav_blur": {
+          "label": "Navigation blur"
+        }
+      }
+    },
+    "motion": {
+      "name": "Motion",
+      "settings": {
+        "animations_enabled": {
+          "label": "Enable animations",
+          "info": "Master switch. The visitor's reduced-motion preference is always respected."
+        },
+        "reveal_on_scroll": {
+          "label": "Reveal content on scroll"
+        },
+        "grain_enabled": {
+          "label": "Show grain texture"
+        },
+        "grain_opacity": {
+          "label": "Grain opacity"
+        },
+        "easing_preset": {
+          "label": "Easing",
+          "options": {
+            "standard": "Standard",
+            "gentle": "Gentle",
+            "snappy": "Snappy",
+            "linear": "Linear"
+          }
+        }
+      }
+    },
+    "age_gate": {
+      "name": "Age gate",
+      "settings": {
+        "age_gate_enabled": {
+          "label": "Enable age gate",
+          "info": "Off by default. This is a UX gate, not legal age verification."
+        },
+        "age_gate_heading": {
+          "label": "Heading"
+        },
+        "age_gate_text": {
+          "label": "Text"
+        },
+        "age_gate_accept": {
+          "label": "Accept button label"
+        },
+        "age_gate_decline": {
+          "label": "Decline button label"
+        },
+        "age_gate_redirect": {
+          "label": "Decline redirect URL",
+          "info": "Where to send visitors who decline. Leave blank to go back."
+        },
+        "age_gate_remember": {
+          "label": "Remember this visitor"
+        },
+        "age_gate_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    }
+  },
+  "blocks": {
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "tag": {
+          "label": "Heading level",
+          "options": {
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "h4": "H4",
+            "h5": "H5",
+            "h6": "H6",
+            "p": "Paragraph"
+          }
+        },
+        "style": {
+          "label": "Style",
+          "options": {
+            "display": "Display",
+            "eyebrow": "Eyebrow"
+          }
+        },
+        "show_dot": {
+          "label": "Show dot"
+        },
+        "align": {
+          "label": "Alignment",
+          "options": {
+            "left": "Left",
+            "center": "Center",
+            "right": "Right"
+          }
+        }
+      }
+    },
+    "text": {
+      "name": "Text",
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "style": {
+          "label": "Style",
+          "options": {
+            "body": "Body",
+            "lede": "Lede",
+            "micro": "Micro / label"
+          }
+        },
+        "max_width": {
+          "label": "Max width"
+        },
+        "align": {
+          "label": "Alignment",
+          "options": {
+            "left": "Left",
+            "center": "Center",
+            "right": "Right"
+          }
+        }
+      }
+    },
+    "button": {
+      "name": "Button",
+      "settings": {
+        "label": {
+          "label": "Label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "style": {
+          "label": "Style",
+          "options": {
+            "lime": "Lime / filled",
+            "ghost": "Ghost",
+            "outline": "Outline",
+            "solid": "Solid"
+          }
+        },
+        "icon": {
+          "label": "Icon",
+          "options": {
+            "none": "None",
+            "arrow": "Arrow",
+            "plus": "Plus"
+          }
+        },
+        "full_width": {
+          "label": "Full width"
+        },
+        "open_new_tab": {
+          "label": "Open in a new tab"
+        }
+      }
+    },
+    "image": {
+      "name": "Image",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "alt": {
+          "label": "Alt text",
+          "info": "Describe the image for screen readers. Falls back to the image's own alt text."
+        },
+        "link": {
+          "label": "Link"
+        },
+        "aspect_ratio": {
+          "label": "Aspect ratio",
+          "options": {
+            "natural": "Natural",
+            "square": "Square",
+            "portrait": "Portrait",
+            "landscape": "Landscape"
+          }
+        },
+        "width": {
+          "label": "Width"
+        },
+        "align": {
+          "label": "Alignment",
+          "options": {
+            "left": "Left",
+            "center": "Center",
+            "right": "Right"
+          }
+        },
+        "loading": {
+          "label": "Loading",
+          "options": {
+            "lazy": "Lazy",
+            "eager": "Eager"
+          }
+        }
+      }
+    },
+    "badge": {
+      "name": "Badge",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "info": "Pill uses Text. Sticker uses Eyebrow, Title and Price. Seal uses Ring text, Value and Suffix.",
+          "options": {
+            "pill": "Pill",
+            "sticker": "Price sticker",
+            "seal": "Rotating seal"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "price": {
+          "label": "Price"
+        },
+        "ring_text": {
+          "label": "Ring text"
+        },
+        "value": {
+          "label": "Value"
+        },
+        "suffix": {
+          "label": "Suffix"
+        },
+        "rotation": {
+          "label": "Rotation"
+        },
+        "size": {
+          "label": "Seal size"
+        },
+        "rotate_ring": {
+          "label": "Rotate seal ring"
+        }
+      }
+    },
+    "spec_bar": {
+      "name": "Spec bar",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "options": {
+            "default": "Default",
+            "compact": "Compact"
+          }
+        },
+        "value_1": {
+          "label": "Value 1"
+        },
+        "label_1": {
+          "label": "Label 1"
+        },
+        "value_2": {
+          "label": "Value 2"
+        },
+        "label_2": {
+          "label": "Label 2"
+        },
+        "value_3": {
+          "label": "Value 3"
+        },
+        "label_3": {
+          "label": "Label 3"
+        },
+        "value_4": {
+          "label": "Value 4"
+        },
+        "label_4": {
+          "label": "Label 4"
+        }
+      }
+    },
+    "accordion_row": {
+      "name": "Accordion row",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "content": {
+          "label": "Content"
+        },
+        "open_by_default": {
+          "label": "Open by default"
+        }
+      }
+    },
+    "can_3d": {
+      "name": "3D can",
+      "settings": {
+        "texture": {
+          "label": "Can texture",
+          "info": "The image wrapped around the 3D can. Leave blank to use the bundled Cannapop texture."
+        },
+        "fallback": {
+          "label": "Static fallback",
+          "info": "Shown when WebGL is unavailable, reduced motion is on, or the texture fails."
+        },
+        "alt": {
+          "label": "Alt text"
+        },
+        "height": {
+          "label": "Height"
+        },
+        "intro_spin": {
+          "label": "Intro spin"
+        },
+        "spin_duration": {
+          "label": "Intro spin duration"
+        },
+        "spin_amount": {
+          "label": "Intro spin amount"
+        },
+        "drag": {
+          "label": "Allow drag interaction"
+        },
+        "base_yaw": {
+          "label": "Base yaw"
+        },
+        "pitch": {
+          "label": "Pitch"
+        },
+        "glow": {
+          "label": "Glow"
+        }
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo image",
+          "info": "When set, replaces the text logo. The brand dot remains available."
+        },
+        "logo_text": {
+          "label": "Logo text"
+        },
+        "logo_text_size": {
+          "label": "Logo text size"
+        },
+        "logo_image_width": {
+          "label": "Logo image width"
+        },
+        "show_brand_dot": {
+          "label": "Show brand dot"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "age_badge_text": {
+          "label": "Age badge text"
+        },
+        "show_age_badge": {
+          "label": "Show age badge"
+        },
+        "bag_label": {
+          "label": "Bag label"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "name": "Header"
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "wordmark_text": {
+          "label": "Wordmark text"
+        },
+        "wordmark_scale": {
+          "label": "Wordmark scale"
+        },
+        "wordmark_gradient_start": {
+          "label": "Wordmark gradient — start"
+        },
+        "wordmark_gradient_middle": {
+          "label": "Wordmark gradient — middle"
+        },
+        "wordmark_gradient_end": {
+          "label": "Wordmark gradient — end"
+        },
+        "columns": {
+          "label": "Columns"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        },
+        "show_top_border": {
+          "label": "Show top border"
+        }
+      },
+      "blocks": {
+        "link_column": {
+          "name": "Link column",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "richtext": {
+          "name": "Rich text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "content": {
+              "label": "Content"
+            }
+          }
+        },
+        "legal": {
+          "name": "Legal",
+          "settings": {
+            "text": {
+              "label": "Legal text"
+            },
+            "show_policy_links": {
+              "label": "Show policy links"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Footer"
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options": {
+            "s": "S",
+            "m": "M",
+            "l": "L",
+            "xl": "XL"
+          }
+        },
+        "layout_flip": {
+          "label": "Flip layout (can left)"
+        },
+        "min_height": {
+          "label": "Minimum height"
+        },
+        "ellipse_color": {
+          "label": "Ellipse color"
+        },
+        "ellipse_scale": {
+          "label": "Ellipse scale"
+        },
+        "ellipse_rotation": {
+          "label": "Ellipse rotation"
+        },
+        "show_swoosh": {
+          "label": "Show swoosh"
+        },
+        "show_foot": {
+          "label": "Show hero footer"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "scroll_label": {
+          "label": "Scroll label"
+        },
+        "scroll_link": {
+          "label": "Scroll link",
+          "info": "Use a path or page anchor, for example #shop or /collections/all."
+        }
+      },
+      "presets": {
+        "name": "Hero"
+      }
+    },
+    "shots": {
+      "name": "Shots",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "count": {
+          "label": "Count note"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "subtitle": {
+          "label": "Subtitle"
+        },
+        "aside_text": {
+          "label": "Aside text"
+        },
+        "aside_link_label": {
+          "label": "Aside link label"
+        },
+        "aside_link": {
+          "label": "Aside link",
+          "info": "Use a path or page anchor, for example #shop or /collections/all."
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options": {
+            "s": "S",
+            "m": "M",
+            "l": "L",
+            "xl": "XL"
+          }
+        },
+        "show_bottle": {
+          "label": "Show header bottle"
+        },
+        "bottle": {
+          "label": "Header bottle image"
+        },
+        "bottle_tag": {
+          "label": "Bottle tag"
+        },
+        "bottle_width": {
+          "label": "Header bottle width"
+        },
+        "bottle_glow": {
+          "label": "Header bottle glow"
+        },
+        "columns": {
+          "label": "Columns"
+        },
+        "gap": {
+          "label": "Grid gap"
+        },
+        "card_padding": {
+          "label": "Card padding"
+        },
+        "card_min_height": {
+          "label": "Card minimum height"
+        },
+        "add_to_cart_label": {
+          "label": "Add-to-bag label"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      },
+      "blocks": {
+        "shot": {
+          "name": "Shot card",
+          "settings": {
+            "product": {
+              "label": "Product",
+              "info": "The first available variant is added to the bag. Leave blank to show the card as sold out."
+            },
+            "index": {
+              "label": "Index"
+            },
+            "size": {
+              "label": "Size"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "flavor": {
+              "label": "Flavor line"
+            },
+            "copy": {
+              "label": "Copy"
+            },
+            "bottle": {
+              "label": "Bottle image",
+              "info": "Falls back to the product image, then the bundled mini-bottle asset."
+            },
+            "bottle_alt": {
+              "label": "Bottle alt text"
+            },
+            "price_override": {
+              "label": "Price override",
+              "info": "Used only when no product is selected. Product price takes over when a product is chosen."
+            },
+            "background": {
+              "label": "Background"
+            },
+            "name_color": {
+              "label": "Name color"
+            },
+            "copy_color": {
+              "label": "Copy color"
+            },
+            "border_color": {
+              "label": "Border color"
+            },
+            "button_text_color": {
+              "label": "Button text color"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Shots"
+      }
+    },
+    "featured_product": {
+      "name": "Featured product",
+      "settings": {
+        "product": {
+          "label": "Product"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "art_height": {
+          "label": "Art minimum height"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      },
+      "blocks": {
+        "eyebrow": {
+          "name": "Eyebrow",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "show_dot": {
+              "label": "Show dot"
+            }
+          }
+        },
+        "title": {
+          "name": "Title",
+          "settings": {
+            "heading": {
+              "label": "Title"
+            },
+            "tag": {
+              "label": "Heading level",
+              "options": {
+                "h2": "H2",
+                "h3": "H3"
+              }
+            }
+          }
+        },
+        "price": {
+          "name": "Price",
+          "settings": {
+            "placeholder_price": {
+              "label": "Placeholder price",
+              "info": "Shown until a product is selected."
+            },
+            "note": {
+              "label": "Price note"
+            },
+            "show_pack_note": {
+              "label": "Show pack note"
+            },
+            "pack_note": {
+              "label": "Pack note"
+            }
+          }
+        },
+        "text": {
+          "name": "Description",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "flavor_switcher": {
+          "name": "Flavor switcher",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "show_swatch": {
+              "label": "Show variant swatch"
+            }
+          }
+        },
+        "quantity": {
+          "name": "Quantity"
+        },
+        "buy_buttons": {
+          "name": "Buy buttons",
+          "settings": {
+            "add_label": {
+              "label": "Add-to-cart label"
+            },
+            "buy_label": {
+              "label": "Buy-now label"
+            },
+            "show_price": {
+              "label": "Show price in add button"
+            }
+          }
+        },
+        "note": {
+          "name": "Note",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "accordion": {
+          "name": "Accordion row",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "content": {
+              "label": "Content"
+            },
+            "open_by_default": {
+              "label": "Open by default"
+            }
+          }
+        },
+        "can": {
+          "name": "3D can",
+          "settings": {
+            "fallback": {
+              "label": "Static fallback",
+              "info": "Shown when WebGL is unavailable, reduced motion is on, or the texture fails."
+            },
+            "alt": {
+              "label": "Alt text"
+            },
+            "height": {
+              "label": "Height"
+            },
+            "intro_spin": {
+              "label": "Intro spin"
+            },
+            "spin_duration": {
+              "label": "Intro spin duration"
+            },
+            "spin_amount": {
+              "label": "Intro spin amount"
+            },
+            "drag": {
+              "label": "Allow drag interaction"
+            },
+            "base_yaw": {
+              "label": "Base yaw"
+            },
+            "pitch": {
+              "label": "Pitch"
+            },
+            "glow": {
+              "label": "Glow"
+            }
+          }
+        },
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "emphasis": {
+              "label": "Emphasis"
+            },
+            "size": {
+              "label": "Size"
+            },
+            "rotation": {
+              "label": "Rotation"
+            },
+            "background": {
+              "label": "Background"
+            },
+            "text_color": {
+              "label": "Text color"
+            }
+          }
+        },
+        "callout": {
+          "name": "Callout",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "background": {
+              "label": "Background"
+            },
+            "text_color": {
+              "label": "Text color"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Featured product"
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "empty_text": {
+          "label": "Empty state text"
+        },
+        "continue_label": {
+          "label": "Continue-shopping label"
+        },
+        "continue_link": {
+          "label": "Continue-shopping link",
+          "info": "Use a path, for example /collections/all."
+        },
+        "checkout_label": {
+          "label": "Checkout label"
+        },
+        "note": {
+          "label": "Cart note"
+        },
+        "show_note": {
+          "label": "Show cart note"
+        },
+        "width": {
+          "label": "Drawer width"
+        }
+      }
+    },
+    "marquee": {
+      "name": "Marquee",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "speed": {
+          "label": "Speed"
+        },
+        "direction": {
+          "label": "Direction",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "separator": {
+          "label": "Separator",
+          "options": {
+            "star": "Star",
+            "dot": "Dot",
+            "slash": "Slash",
+            "none": "None"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Pause on hover"
+        },
+        "padding_block": {
+          "label": "Vertical padding"
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Marquee"
+      }
+    },
+    "why_story": {
+      "name": "Why story",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "panel_scroll": {
+          "label": "Scroll distance per panel",
+          "info": "How far the page scrolls for each panel, as a percentage of the viewport."
+        },
+        "hint_text": {
+          "label": "Scroll hint"
+        }
+      },
+      "blocks": {
+        "chapter": {
+          "label": "Chapter label"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "intro": {
+          "name": "Intro panel",
+          "settings": {
+            "title": {
+              "label": "Giant title"
+            },
+            "side_info": {
+              "label": "Side info"
+            }
+          }
+        },
+        "can": {
+          "name": "Can panel",
+          "settings": {
+            "spec_1_value": {
+              "label": "Spec 1 value"
+            },
+            "spec_1_label": {
+              "label": "Spec 1 label"
+            },
+            "spec_2_value": {
+              "label": "Spec 2 value"
+            },
+            "spec_2_label": {
+              "label": "Spec 2 label"
+            },
+            "spec_3_value": {
+              "label": "Spec 3 value"
+            },
+            "spec_3_label": {
+              "label": "Spec 3 label"
+            },
+            "spec_4_value": {
+              "label": "Spec 4 value"
+            },
+            "spec_4_label": {
+              "label": "Spec 4 label"
+            },
+            "hint": {
+              "label": "Drag hint"
+            },
+            "ticker": {
+              "label": "Vertical ticker"
+            },
+            "texture": {
+              "label": "Can texture",
+              "info": "Optional. Overrides the bundled can texture."
+            },
+            "fallback": {
+              "label": "Static fallback"
+            },
+            "alt": {
+              "label": "Alt text"
+            },
+            "height": {
+              "label": "Can height"
+            },
+            "intro_spin": {
+              "label": "Intro spin"
+            },
+            "spin_duration": {
+              "label": "Intro spin duration"
+            },
+            "spin_amount": {
+              "label": "Intro spin amount"
+            },
+            "drag": {
+              "label": "Allow drag interaction"
+            },
+            "base_yaw": {
+              "label": "Base yaw"
+            },
+            "pitch": {
+              "label": "Pitch"
+            },
+            "glow": {
+              "label": "Glow"
+            }
+          }
+        },
+        "reason": {
+          "name": "Reason panel",
+          "settings": {
+            "art": {
+              "label": "Artwork",
+              "options": {
+                "leaf": "Leaf",
+                "orange": "Orange slice",
+                "image": "Custom image",
+                "none": "Halo only"
+              }
+            },
+            "image": {
+              "label": "Custom image",
+              "info": "Used when Artwork is set to Custom image."
+            },
+            "art_color": {
+              "label": "Artwork color"
+            },
+            "stat_1_value": {
+              "label": "Stat 1 value"
+            },
+            "stat_1_label": {
+              "label": "Stat 1 label"
+            },
+            "stat_2_value": {
+              "label": "Stat 2 value"
+            },
+            "stat_2_label": {
+              "label": "Stat 2 label"
+            },
+            "stat_3_value": {
+              "label": "Stat 3 value"
+            },
+            "stat_3_label": {
+              "label": "Stat 3 label"
+            },
+            "chips": {
+              "label": "Chips",
+              "info": "Separate chips with commas."
+            },
+            "badge": {
+              "label": "Badge"
+            },
+            "cta_label": {
+              "label": "Button label"
+            },
+            "cta_link": {
+              "label": "Button link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Why story"
+      }
+    },
+    "main_product": {
+      "name": "Product information",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "media_width": {
+          "label": "Media width"
+        },
+        "show_vendor": {
+          "label": "Show vendor"
+        },
+        "show_sku": {
+          "label": "Show SKU"
+        },
+        "show_description": {
+          "label": "Show description"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      }
+    },
+    "main_collection": {
+      "name": "Collection products",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "show_description": {
+          "label": "Show collection description"
+        },
+        "per_page": {
+          "label": "Products per page"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      }
+    },
+    "main_search": {
+      "name": "Search results",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      }
+    },
+    "main_page": {
+      "name": "Page content",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "padding_top": {
+          "label": "Padding top"
+        },
+        "padding_bottom": {
+          "label": "Padding bottom"
+        }
+      }
+    },
+    "main_404": {
+      "name": "404",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Cart",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Collections list",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "main_article": {
+      "name": "Article",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "main_password": {
+      "name": "Password",
+      "settings": {
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    }
+  }
+}

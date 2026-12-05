@@ -1,0 +1,89 @@
+<section
+  class="page-template color-{{ section.settings.color_scheme }}"
+  style="
+    --page-padding-top: {{ section.settings.padding_top }}px;
+    --page-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <header class="page-template__header">
+      <p class="page-template__eyebrow">{{ 'general.page' | t }}</p>
+      <h1 class="page-template__title">{{ page.title }}</h1>
+    </header>
+    <div class="page-template__content rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% stylesheet %}
+.page-template {
+  padding-block: var(--page-padding-top) var(--page-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.page-template__header {
+  max-width: 900px;
+  margin-block-end: var(--space-xl);
+}
+
+.page-template__eyebrow {
+  margin-block-end: var(--space-sm);
+  color: var(--color-text-subtle);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.page-template__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-lg);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+}
+
+.page-template__content {
+  max-width: 760px;
+  color: var(--color-body);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_page.settings.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.main_page.settings.padding_top.label",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.main_page.settings.padding_bottom.label",
+      "default": 110
+    }
+  ]
+}
+{% endschema %}

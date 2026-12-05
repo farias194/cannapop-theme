@@ -1,0 +1,67 @@
+<section class="not-found color-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
+  <div class="page-width not-found__inner">
+    <p class="not-found__eyebrow">{{ '404.eyebrow' | t }}</p>
+    <h1 class="not-found__title">{{ '404.title' | t }}</h1>
+    <p class="not-found__text">{{ '404.text' | t }}</p>
+    <a class="button button--lime" href="{{ routes.all_products_collection_url }}">{{ '404.link' | t }}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+.not-found {
+  display: grid;
+  min-height: 80svh;
+  place-items: center;
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--space-3xl);
+  background: var(--color-background);
+  color: var(--color-body);
+  text-align: center;
+}
+
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found__eyebrow {
+  margin-block-end: var(--space-md);
+  color: var(--color-text-subtle);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.not-found__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-xl);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+}
+
+.not-found__text {
+  max-width: 44ch;
+  margin-block: var(--space-md) var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_404.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

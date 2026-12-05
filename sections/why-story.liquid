@@ -1,0 +1,1585 @@
+{%- if section.blocks.size > 0 -%}
+  {%- liquid
+    assign panel_count = section.blocks.size
+    assign segments = panel_count | minus: 1
+    assign scroll_vh = segments | times: section.settings.panel_scroll
+    assign first_chapter = section.blocks.first.settings.chapter
+  -%}
+  <section
+    class="why color-{{ section.settings.color_scheme }}"
+    aria-label="{{ 'sections.why_story.name' | t }}"
+    style="--why-height: calc(100svh + {{ scroll_vh }}svh);"
+    data-design-mode="{% if request.design_mode %}true{% else %}false{% endif %}"
+    {{ section.shopify_attributes }}
+  >
+    <why-story class="why__pin">
+      <div class="why__bg" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="why__track" data-why-track>
+        {%- for block in section.blocks -%}
+          <article
+            class="why-panel why-panel--{{ block.type }} color-{{ block.settings.color_scheme }}"
+            data-why-panel
+            data-chapter="{{ block.settings.chapter | escape }}"
+            data-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- case block.type -%}
+              {%- when 'intro' -%}
+                <div class="why__eyebrow">
+                  <span class="why__eyebrow-dot" aria-hidden="true"></span>
+                  {{ block.settings.eyebrow }}
+                </div>
+                <div class="why-intro">
+                  <div class="why-title-wrap">
+                    <h2 class="why-title">{{ block.settings.title }}</h2>
+                  </div>
+                  <div class="why-sub rte">{{ block.settings.text }}</div>
+                </div>
+                {%- if block.settings.side_info != blank -%}
+                  <div class="why__sideinfo" aria-hidden="true">
+                    <span>{{ block.settings.side_info }}</span>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'can' -%}
+                {%- liquid
+                  assign can_texture = block.settings.texture
+                  if can_texture != blank
+                    assign can_texture_url = can_texture | image_url: width: 1000
+                  else
+                    assign can_texture_url = 'can-texture.webp' | asset_url
+                  endif
+                  assign can_fallback = block.settings.fallback
+                  if can_fallback != blank
+                    assign can_fallback_url = can_fallback | image_url: width: 800
+                    assign can_fallback_width = can_fallback.width
+                    assign can_fallback_height = can_fallback.height
+                  else
+                    assign can_fallback_url = 'can-fallback.png' | asset_url
+                    assign can_fallback_width = 389
+                    assign can_fallback_height = 668
+                  endif
+                -%}
+                <div class="why-can">
+                  <div class="why-can__rings" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="why-can__stage">
+                    <can-3d
+                      class="can-3d why-can__can"
+                      style="--can-height: {{ block.settings.height }}px;"
+                      data-texture="{{ can_texture_url }}"
+                      data-spin="{{ block.settings.intro_spin }}"
+                      data-drag="{{ block.settings.drag }}"
+                      data-yaw="{{ block.settings.base_yaw }}"
+                      data-pitch="{{ block.settings.pitch }}"
+                      data-spin-duration="{{ block.settings.spin_duration }}"
+                      data-spin-amount="{{ block.settings.spin_amount }}"
+                    >
+                      {%- if block.settings.glow -%}
+                        <span class="can-3d__glow" aria-hidden="true"></span>
+                      {%- endif -%}
+                      <canvas class="can-3d__canvas" aria-hidden="true"></canvas>
+                      <img
+                        class="can-3d__fallback"
+                        src="{{ can_fallback_url }}"
+                        {% if can_fallback != blank %}
+                          srcset="{{ can_fallback | image_url: width: 400 }} 400w, {{ can_fallback | image_url: width: 800 }} 800w"
+                          sizes="(min-width: 980px) 40vw, 80vw"
+                        {% endif %}
+                        width="{{ can_fallback_width }}"
+                        height="{{ can_fallback_height }}"
+                        alt="{{ block.settings.alt | escape }}"
+                        loading="lazy"
+                      >
+                    </can-3d>
+                  </div>
+                  {%- if block.settings.ticker != blank -%}
+                    <div class="why-can__ticker" aria-hidden="true"><span>{{ block.settings.ticker }}</span></div>
+                  {%- endif -%}
+                  <div class="why-can__copy">
+                    <p class="why-eyebrow">
+                      <span class="why-eyebrow__dot" aria-hidden="true"></span>
+                      {{ block.settings.eyebrow }}
+                    </p>
+                    <h2 class="why-heading why-can__heading">{{ block.settings.heading }}</h2>
+                    <div class="why-lede rte">{{ block.settings.text }}</div>
+                    {%- if block.settings.spec_1_value != blank or block.settings.spec_2_value != blank or block.settings.spec_3_value != blank or block.settings.spec_4_value != blank -%}
+                      <ul class="why-specs">
+                        {%- if block.settings.spec_1_value != blank -%}
+                          <li><strong>{{ block.settings.spec_1_value }}</strong><span>{{ block.settings.spec_1_label }}</span></li>
+                        {%- endif -%}
+                        {%- if block.settings.spec_2_value != blank -%}
+                          <li><strong>{{ block.settings.spec_2_value }}</strong><span>{{ block.settings.spec_2_label }}</span></li>
+                        {%- endif -%}
+                        {%- if block.settings.spec_3_value != blank -%}
+                          <li><strong>{{ block.settings.spec_3_value }}</strong><span>{{ block.settings.spec_3_label }}</span></li>
+                        {%- endif -%}
+                        {%- if block.settings.spec_4_value != blank -%}
+                          <li><strong>{{ block.settings.spec_4_value }}</strong><span>{{ block.settings.spec_4_label }}</span></li>
+                        {%- endif -%}
+                      </ul>
+                    {%- endif -%}
+                    {%- if block.settings.hint != blank -%}
+                      <p class="why-can__hint">
+                        {% render 'icon', name: 'arrow' %}
+                        {{ block.settings.hint }}
+                      </p>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+              {%- when 'reason' -%}
+                <div class="reason__inner">
+                  <div class="reason__artwrap">
+                    <div
+                      class="reason__art"
+                      style="--reason-art-color: {{ block.settings.art_color }};"
+                    >
+                      <div class="reason__halo" aria-hidden="true">{% render 'pixel-halo' %}</div>
+                      {%- case block.settings.art -%}
+                        {%- when 'leaf' -%}
+                          {% render 'why-leaf' %}
+                        {%- when 'orange' -%}
+                          {% render 'why-orange' %}
+                        {%- when 'image' -%}
+                          {%- if block.settings.image != blank -%}
+                            <img
+                              class="reason__image"
+                              src="{{ block.settings.image | image_url: width: 1000 }}"
+                              srcset="{{ block.settings.image | image_url: width: 500 }} 500w, {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                              sizes="(min-width: 980px) 40vw, 90vw"
+                              width="{{ block.settings.image.width }}"
+                              height="{{ block.settings.image.height }}"
+                              alt="{{ block.settings.image.alt | escape }}"
+                              loading="lazy"
+                            >
+                          {%- endif -%}
+                      {%- endcase -%}
+                    </div>
+                  </div>
+
+                  <div class="reason__copy">
+                    <p class="why-eyebrow">
+                      <span class="why-eyebrow__dot" aria-hidden="true"></span>
+                      {{ block.settings.eyebrow }}
+                    </p>
+                    <h2 class="why-heading reason__heading">{{ block.settings.heading }}</h2>
+                    <div class="reason__body rte">{{ block.settings.text }}</div>
+
+                    {%- if block.settings.stat_1_value != blank or block.settings.stat_2_value != blank or block.settings.stat_3_value != blank -%}
+                      <ul class="reason__stats">
+                        {%- if block.settings.stat_1_value != blank -%}
+                          <li><strong>{{ block.settings.stat_1_value }}</strong><span>{{ block.settings.stat_1_label }}</span></li>
+                        {%- endif -%}
+                        {%- if block.settings.stat_2_value != blank -%}
+                          <li><strong>{{ block.settings.stat_2_value }}</strong><span>{{ block.settings.stat_2_label }}</span></li>
+                        {%- endif -%}
+                        {%- if block.settings.stat_3_value != blank -%}
+                          <li><strong>{{ block.settings.stat_3_value }}</strong><span>{{ block.settings.stat_3_label }}</span></li>
+                        {%- endif -%}
+                      </ul>
+                    {%- endif -%}
+
+                    {%- if block.settings.chips != blank -%}
+                      <ul class="reason__chips">
+                        {%- assign chips = block.settings.chips | split: ',' -%}
+                        {%- for chip in chips -%}
+                          {%- assign chip_text = chip | strip -%}
+                          {%- if chip_text != blank -%}<li>{{ chip_text }}</li>{%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+
+                    {%- if block.settings.badge != blank -%}
+                      <p class="reason__badge">
+                        {% render 'icon', name: 'check' %}
+                        {{ block.settings.badge }}
+                      </p>
+                    {%- endif -%}
+
+                    {%- if block.settings.cta_label != blank and block.settings.cta_link != blank -%}
+                      <div class="reason__cta">
+                        <a class="button button--lime" href="{{ block.settings.cta_link }}">
+                          {{ block.settings.cta_label }}
+                          {% render 'icon', name: 'arrow' %}
+                        </a>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+            {%- endcase -%}
+
+            <span class="why__corner" aria-hidden="true">{{ forloop.index }} / {{ panel_count }}</span>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <div class="why__hud" data-why-hud>
+        <div class="why__chapter">
+          <span class="why__chapter-dot" aria-hidden="true"></span>
+          <span data-why-chapter aria-live="polite">{{ first_chapter }}</span>
+        </div>
+        <div class="why__dots" role="group" aria-label="{{ 'sections.why_story.chapters' | t }}">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="why__dot"
+              data-why-dot
+              data-index="{{ forloop.index0 }}"
+              aria-label="{{ block.settings.chapter | escape }}"
+            >
+              <span></span>
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="why__hint">
+          <span class="why__hint-text">{{ section.settings.hint_text }}</span>
+          <span class="why__progress" aria-hidden="true"><i data-why-progress></i></span>
+        </div>
+      </div>
+    </why-story>
+  </section>
+
+  <script type="module" src="{{ 'why-story.js' | asset_url }}"></script>
+  <script type="module" src="{{ 'can-3d.js' | asset_url }}"></script>
+{%- endif -%}
+
+{% stylesheet %}
+.why {
+  position: relative;
+  height: var(--why-height, 100svh);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.why__pin {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.why__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.why__bg span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.why__bg span:nth-child(1) {
+  width: 58vmin;
+  height: 58vmin;
+}
+
+.why__bg span:nth-child(2) {
+  width: 86vmin;
+  height: 86vmin;
+}
+
+.why__bg span:nth-child(3) {
+  width: 118vmin;
+  height: 118vmin;
+}
+
+.why__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.why-panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.why__eyebrow {
+  position: absolute;
+  top: calc(var(--nav-height) + var(--space-xl));
+  left: var(--page-padding);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.why__eyebrow-dot,
+.why__chapter-dot,
+.why-eyebrow__dot {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.why__corner {
+  position: absolute;
+  top: calc(var(--nav-height) + var(--space-xl));
+  right: var(--page-padding);
+  z-index: 4;
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.why-intro {
+  position: absolute;
+  inset: 0;
+}
+
+.why-title-wrap {
+  position: absolute;
+  top: 52%;
+  left: var(--page-padding);
+  transform: translate3d(var(--why-intro-x, 14vw), calc(-50% + var(--why-intro-y, -16vh)), 0);
+  will-change: transform;
+}
+
+.why-title {
+  display: block;
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-why);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+  transform: scale(var(--why-intro-scale, 0.34));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.why-sub {
+  position: absolute;
+  bottom: 13vh;
+  left: var(--page-padding);
+  z-index: 3;
+  max-width: 34ch;
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+  opacity: var(--why-sub-opacity, 0);
+  transform: translateY(calc((1 - var(--why-sub-opacity, 0)) * var(--space-md)));
+  will-change: opacity, transform;
+}
+
+.why-sub em,
+.why-sub i {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.2em;
+}
+
+.why__sideinfo {
+  position: absolute;
+  top: 50%;
+  right: var(--page-padding);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+.why-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.why-heading {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--heading-line-height);
+}
+
+.why-lede {
+  max-width: 34ch;
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.why-lede p,
+.reason__body p {
+  margin: 0;
+}
+
+.why-can {
+  position: absolute;
+  inset: 0;
+}
+
+.why-can__rings {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  width: 64vmin;
+  height: 64vmin;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.why-can__rings span {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: 50%;
+}
+
+.why-can__rings span:nth-child(2) {
+  inset: 9%;
+}
+
+.why-can__rings span:nth-child(3) {
+  inset: 19%;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.why-can__stage {
+  --why-can-h: min(var(--can-height, 460px), 36svh);
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  z-index: 2;
+  width: min(80vw, calc(var(--why-can-h) * 0.582));
+  height: var(--why-can-h);
+  transform: translate(-50%, -50%);
+}
+
+.why-can__can {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.why-can__ticker {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: var(--page-padding);
+  z-index: 2;
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.why-can__copy {
+  position: absolute;
+  right: var(--page-padding);
+  bottom: 10vh;
+  left: var(--page-padding);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.why-can__heading {
+  font-size: var(--type-md);
+}
+
+.why-can__copy .why-lede {
+  max-width: 100%;
+  font-size: var(--type-lede);
+}
+
+.why-specs,
+.reason__stats {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  margin-block-start: var(--space-2xs);
+  padding-block-start: var(--space-xs);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.why-specs li,
+.reason__stats li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding-inline: var(--space-md);
+  border-inline-start: var(--border-width) solid var(--color-border);
+}
+
+.why-specs li:first-child,
+.reason__stats li:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.why-specs strong,
+.reason__stats strong {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-stat);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: 1;
+}
+
+.why-specs span,
+.reason__stats span {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.why-can__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.why-can__hint .icon {
+  transform: rotate(180deg);
+}
+
+.reason__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: calc(var(--nav-height) + var(--space-2xl)) var(--page-padding) calc(var(--nav-height) + var(--space-3xl));
+}
+
+.reason__artwrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.reason__art {
+  position: relative;
+  width: min(88%, 33vh);
+  aspect-ratio: 430 / 500;
+  opacity: 0;
+  transform: scale(0.94) translateY(var(--space-xs)) rotate(-2deg);
+  transition:
+    opacity var(--duration-art) var(--ease-out),
+    transform var(--duration-art) var(--ease-out);
+}
+
+.why-panel.is-active .reason__art {
+  opacity: 1;
+  transform: none;
+}
+
+.reason__halo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-body);
+}
+
+.reason__halo .fp-halo {
+  width: 100%;
+  height: auto;
+}
+
+.why-art__leaf,
+.why-art__orange,
+.reason__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  color: var(--reason-art-color, var(--color-ink));
+}
+
+.reason__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  max-width: 640px;
+}
+
+.reason__heading {
+  font-size: var(--type-md);
+}
+
+.reason__body {
+  max-width: 46ch;
+  color: var(--color-body);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.reason__badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  line-height: 1.4;
+}
+
+.reason__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-3xs);
+}
+
+.reason__chips li {
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-outline);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.reason__cta {
+  margin-block-start: var(--space-3xs);
+}
+
+.reason__cta .button {
+  padding: var(--space-sm) var(--space-md);
+}
+
+.reason__copy > *:not(.why-heading):not(.why-eyebrow) {
+  opacity: 0;
+  transform: translateY(var(--space-sm));
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.why-panel.is-active .reason__copy > *:not(.why-heading):not(.why-eyebrow) {
+  opacity: 1;
+  transform: none;
+}
+
+.why__hud {
+  position: absolute;
+  right: var(--page-padding);
+  bottom: var(--space-lg);
+  left: var(--page-padding);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.why__chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-weight: 500;
+}
+
+.why__chapter-dot {
+  background: currentColor;
+}
+
+.why__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.why__dot {
+  display: grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-sm);
+}
+
+.why__dot span {
+  display: block;
+  width: var(--space-xs);
+  height: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-faint);
+  transition:
+    width var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.why__dot.is-active span {
+  width: var(--space-lg);
+  background: var(--color-heading);
+}
+
+.why__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.why__progress {
+  position: relative;
+  display: block;
+  width: calc(var(--space-3xl) * 1.4);
+  height: var(--border-width);
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.why__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-heading);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (min-width: 980px) {
+  .why-title-wrap {
+    top: 50%;
+  }
+
+  .why-can__rings {
+    top: 44%;
+    width: 80vmin;
+    height: 80vmin;
+  }
+
+  .why-can__stage {
+    --why-can-h: min(var(--can-height, 460px), 56svh);
+    top: 44%;
+    width: min(40vw, calc(var(--why-can-h) * 0.582));
+    height: var(--why-can-h);
+  }
+
+  .why-can__ticker {
+    display: block;
+  }
+
+  .why-can__copy {
+    right: auto;
+    bottom: 11vh;
+    width: min(360px, 40vw);
+  }
+
+  .why-can__copy .why-lede {
+    max-width: 34ch;
+  }
+
+  .why-can__hint {
+    display: none;
+  }
+
+  .reason__inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-2xl);
+    padding: calc(var(--nav-height) + var(--space-3xl)) var(--page-padding) calc(var(--nav-height) + var(--space-2xl));
+  }
+
+  .reason__art {
+    width: min(100%, 45vw);
+  }
+
+  .reason__heading {
+    font-size: var(--type-lg);
+  }
+
+  .reason__body {
+    max-width: 42ch;
+  }
+}
+
+@media (max-width: 979px) {
+  .why-sub {
+    bottom: 12vh;
+  }
+
+  .why-can__copy {
+    bottom: 9vh;
+  }
+
+  .reason__inner {
+    padding-block-start: calc(var(--nav-height) + var(--space-xl));
+    padding-block-end: calc(var(--nav-height) + var(--space-2xl));
+    gap: var(--space-2xs);
+  }
+}
+
+@media (max-width: 759px) {
+  .why__sideinfo,
+  .why-can__ticker,
+  .why-can__hint,
+  .why__hint-text {
+    display: none;
+  }
+
+  .why__eyebrow,
+  .why__corner {
+    top: calc(var(--nav-height) + var(--space-md));
+  }
+
+  .why-title-wrap {
+    top: 48%;
+  }
+
+  .why-sub {
+    max-width: 32ch;
+  }
+
+  .why-can__rings {
+    top: 30%;
+    width: 64vmin;
+    height: 64vmin;
+  }
+
+  .why-can__stage {
+    --why-can-h: min(var(--can-height, 460px), 34svh);
+    top: 30%;
+    width: min(80vw, calc(var(--why-can-h) * 0.582));
+    height: var(--why-can-h);
+  }
+
+  .why-can__copy {
+    bottom: 8vh;
+  }
+
+  .why-can__heading {
+    font-size: var(--type-md);
+  }
+
+  .reason__art {
+    width: min(82%, 30vh);
+  }
+
+  .reason__heading {
+    font-size: var(--type-md);
+  }
+
+  .why__hud {
+    bottom: var(--space-sm);
+  }
+}
+
+@media (max-height: 740px) and (max-width: 759px) {
+  .why-can__stage {
+    --why-can-h: min(var(--can-height, 460px), 30svh);
+    width: min(80vw, calc(var(--why-can-h) * 0.582));
+    height: var(--why-can-h);
+  }
+
+  .why-can__copy {
+    bottom: 7vh;
+    gap: var(--space-3xs);
+  }
+
+  .why-can__copy .why-lede {
+    display: none;
+  }
+
+  .reason__art {
+    width: min(76%, 27vh);
+  }
+
+  .reason__inner {
+    padding-block-start: calc(var(--nav-height) + var(--space-md));
+    padding-block-end: calc(var(--nav-height) + var(--space-xl));
+  }
+}
+
+html:not(.js) .why,
+.why.is-static {
+  height: auto;
+}
+
+html:not(.js) .why__pin,
+.why.is-static .why__pin {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+html:not(.js) .why__track,
+.why.is-static .why__track {
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  transform: none !important;
+}
+
+html:not(.js) .why-panel,
+.why.is-static .why-panel {
+  flex: none;
+  width: 100%;
+  height: auto;
+  min-height: 100svh;
+}
+
+html:not(.js) .why__hud,
+.why.is-static .why__hud {
+  display: none;
+}
+
+html:not(.js) .why-intro,
+.why.is-static .why-intro {
+  position: relative;
+  inset: auto;
+}
+
+html:not(.js) .why-title-wrap,
+.why.is-static .why-title-wrap {
+  position: relative;
+  top: auto;
+  left: auto;
+  padding: calc(var(--nav-height) + var(--space-3xl)) var(--page-padding) var(--space-lg);
+  transform: none;
+}
+
+html:not(.js) .why-title,
+.why.is-static .why-title {
+  transform: none;
+}
+
+html:not(.js) .why-sub,
+.why.is-static .why-sub {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  margin: 0 var(--page-padding) var(--space-2xl);
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .why__eyebrow,
+.why.is-static .why__eyebrow {
+  position: relative;
+  top: auto;
+  left: auto;
+  padding: var(--space-lg) var(--page-padding) 0;
+}
+
+html:not(.js) .why__corner,
+.why.is-static .why__corner {
+  position: relative;
+  top: auto;
+  right: auto;
+  padding: var(--space-md) var(--page-padding) 0;
+  text-align: right;
+}
+
+html:not(.js) .why__sideinfo,
+.why.is-static .why__sideinfo {
+  display: none;
+}
+
+html:not(.js) .why-can,
+.why.is-static .why-can {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + var(--space-lg)) var(--page-padding) var(--space-2xl);
+}
+
+html:not(.js) .why-can__rings,
+.why.is-static .why-can__rings,
+html:not(.js) .why-can__ticker,
+.why.is-static .why-can__ticker,
+html:not(.js) .why-can__hint,
+.why.is-static .why-can__hint {
+  display: none;
+}
+
+html:not(.js) .why-can__stage,
+.why.is-static .why-can__stage {
+  --why-can-h: min(var(--can-height, 460px), 46svh);
+  position: relative;
+  top: auto;
+  left: auto;
+  width: min(80vw, calc(var(--why-can-h) * 0.582));
+  height: var(--why-can-h);
+  margin-block: var(--space-lg);
+  transform: none;
+}
+
+html:not(.js) .why-can__copy,
+.why.is-static .why-can__copy {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 0;
+}
+
+html:not(.js) .reason__inner,
+.why.is-static .reason__inner {
+  height: auto;
+  min-height: 100svh;
+}
+
+html:not(.js) .reason__art,
+.why.is-static .reason__art {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .reason__copy > *,
+.why.is-static .reason__copy > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.why_story.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.why_story.settings.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "panel_scroll",
+      "min": 60,
+      "max": 140,
+      "step": 10,
+      "unit": "%",
+      "label": "t:sections.why_story.settings.panel_scroll.label",
+      "info": "t:sections.why_story.settings.panel_scroll.info",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "hint_text",
+      "label": "t:sections.why_story.settings.hint_text.label",
+      "default": "Scroll to explore"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "intro",
+      "name": "t:sections.why_story.blocks.intro.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "chapter",
+          "label": "t:sections.why_story.blocks.chapter.label",
+          "default": "The why"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.why_story.blocks.color_scheme.label",
+          "default": "scheme-3"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "t:sections.why_story.blocks.eyebrow.label",
+          "default": "The why"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:sections.why_story.blocks.intro.settings.title.label",
+          "default": "Give us<br><em>Taste</em>"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.why_story.blocks.text.label",
+          "default": "<p>We made our drinks with <em>a lot</em> of love. Keep scrolling — we’ll show you.</p>"
+        },
+        {
+          "type": "text",
+          "id": "side_info",
+          "label": "t:sections.why_story.blocks.intro.settings.side_info.label",
+          "default": "SPARKLING · THC SODA · EST. 2026"
+        }
+      ]
+    },
+    {
+      "type": "can",
+      "name": "t:sections.why_story.blocks.can.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "chapter",
+          "label": "t:sections.why_story.blocks.chapter.label",
+          "default": "The can"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.why_story.blocks.color_scheme.label",
+          "default": "scheme-3"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "t:sections.why_story.blocks.eyebrow.label",
+          "default": "The can"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:sections.why_story.blocks.heading.label",
+          "default": "Cold, crisp,<br><em>unmistakably canna.</em>"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.why_story.blocks.text.label",
+          "default": "<p>A 355ml hit of silver, chill, and five milligrams of good mood. Crack it, sip it, share it — this is the can that started the whole thing.</p>"
+        },
+        {
+          "type": "text",
+          "id": "spec_1_value",
+          "label": "t:sections.why_story.blocks.can.settings.spec_1_value.label",
+          "default": "355"
+        },
+        {
+          "type": "text",
+          "id": "spec_1_label",
+          "label": "t:sections.why_story.blocks.can.settings.spec_1_label.label",
+          "default": "ML"
+        },
+        {
+          "type": "text",
+          "id": "spec_2_value",
+          "label": "t:sections.why_story.blocks.can.settings.spec_2_value.label",
+          "default": "35"
+        },
+        {
+          "type": "text",
+          "id": "spec_2_label",
+          "label": "t:sections.why_story.blocks.can.settings.spec_2_label.label",
+          "default": "CAL"
+        },
+        {
+          "type": "text",
+          "id": "spec_3_value",
+          "label": "t:sections.why_story.blocks.can.settings.spec_3_value.label",
+          "default": "5"
+        },
+        {
+          "type": "text",
+          "id": "spec_3_label",
+          "label": "t:sections.why_story.blocks.can.settings.spec_3_label.label",
+          "default": "MG THC"
+        },
+        {
+          "type": "text",
+          "id": "spec_4_value",
+          "label": "t:sections.why_story.blocks.can.settings.spec_4_value.label",
+          "default": "0"
+        },
+        {
+          "type": "text",
+          "id": "spec_4_label",
+          "label": "t:sections.why_story.blocks.can.settings.spec_4_label.label",
+          "default": "HANGOVER"
+        },
+        {
+          "type": "text",
+          "id": "hint",
+          "label": "t:sections.why_story.blocks.can.settings.hint.label",
+          "default": "Drag to spin"
+        },
+        {
+          "type": "text",
+          "id": "ticker",
+          "label": "t:sections.why_story.blocks.can.settings.ticker.label",
+          "default": "COLD · CRISP · CANNA · COLD · CRISP · CANNA"
+        },
+        {
+          "type": "image_picker",
+          "id": "texture",
+          "label": "t:sections.why_story.blocks.can.settings.texture.label",
+          "info": "t:sections.why_story.blocks.can.settings.texture.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "fallback",
+          "label": "t:sections.why_story.blocks.can.settings.fallback.label"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "t:sections.why_story.blocks.can.settings.alt.label",
+          "default": "Silver can of Cannapop sparkling THC soda"
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "min": 260,
+          "max": 600,
+          "step": 10,
+          "unit": "px",
+          "label": "t:sections.why_story.blocks.can.settings.height.label",
+          "default": 460
+        },
+        {
+          "type": "checkbox",
+          "id": "intro_spin",
+          "label": "t:sections.why_story.blocks.can.settings.intro_spin.label",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "spin_duration",
+          "min": 2,
+          "max": 12,
+          "step": 0.5,
+          "unit": "s",
+          "label": "t:sections.why_story.blocks.can.settings.spin_duration.label",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "spin_amount",
+          "min": 0.2,
+          "max": 3.1,
+          "step": 0.1,
+          "label": "t:sections.why_story.blocks.can.settings.spin_amount.label",
+          "default": 0.9
+        },
+        {
+          "type": "checkbox",
+          "id": "drag",
+          "label": "t:sections.why_story.blocks.can.settings.drag.label",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "base_yaw",
+          "min": -3.1,
+          "max": 3.1,
+          "step": 0.1,
+          "label": "t:sections.why_story.blocks.can.settings.base_yaw.label",
+          "default": -0.4
+        },
+        {
+          "type": "range",
+          "id": "pitch",
+          "min": -0.5,
+          "max": 0.5,
+          "step": 0.1,
+          "label": "t:sections.why_story.blocks.can.settings.pitch.label",
+          "default": -0.1
+        },
+        {
+          "type": "checkbox",
+          "id": "glow",
+          "label": "t:sections.why_story.blocks.can.settings.glow.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "reason",
+      "name": "t:sections.why_story.blocks.reason.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "chapter",
+          "label": "t:sections.why_story.blocks.chapter.label",
+          "default": "Balance"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.why_story.blocks.color_scheme.label",
+          "default": "scheme-4"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "t:sections.why_story.blocks.eyebrow.label",
+          "default": "Reason 01 — Balance"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:sections.why_story.blocks.heading.label",
+          "default": "Premium THC,<br><em>Perfectly</em> Balanced"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.why_story.blocks.text.label",
+          "default": "<p>Each sip of Cannapop delivers a smooth, consistent THC experience — no harsh hits, no guessing games. Just chill, the way it should feel.</p>"
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "t:sections.why_story.blocks.reason.settings.art.label",
+          "options": [
+            { "value": "leaf", "label": "t:sections.why_story.blocks.reason.settings.art.options.leaf" },
+            { "value": "orange", "label": "t:sections.why_story.blocks.reason.settings.art.options.orange" },
+            { "value": "image", "label": "t:sections.why_story.blocks.reason.settings.art.options.image" },
+            { "value": "none", "label": "t:sections.why_story.blocks.reason.settings.art.options.none" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.why_story.blocks.reason.settings.image.label",
+          "info": "t:sections.why_story.blocks.reason.settings.image.info"
+        },
+        {
+          "type": "color",
+          "id": "art_color",
+          "label": "t:sections.why_story.blocks.reason.settings.art_color.label",
+          "default": "#111111"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_1_value.label",
+          "default": "5"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_1_label.label",
+          "default": "mg THC"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_2_value.label",
+          "default": "25"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_2_label.label",
+          "default": "mg CBD"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_value",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_3_value.label",
+          "default": "<2"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_label",
+          "label": "t:sections.why_story.blocks.reason.settings.stat_3_label.label",
+          "default": "g sugar"
+        },
+        {
+          "type": "text",
+          "id": "chips",
+          "label": "t:sections.why_story.blocks.reason.settings.chips.label",
+          "info": "t:sections.why_story.blocks.reason.settings.chips.info"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:sections.why_story.blocks.reason.settings.badge.label",
+          "default": "Third-party tested, every batch"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "t:sections.why_story.blocks.reason.settings.cta_label.label"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "t:sections.why_story.blocks.reason.settings.cta_link.label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "t:sections.why_story.presets.name",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "panel_scroll": 100,
+        "hint_text": "Scroll to explore"
+      },
+      "blocks": [
+        {
+          "type": "intro",
+          "settings": {
+            "chapter": "The why",
+            "color_scheme": "scheme-3",
+            "eyebrow": "The why",
+            "title": "Give us<br><em>Taste</em>",
+            "text": "<p>We made our drinks with <em>a lot</em> of love. Keep scrolling — we’ll show you.</p>",
+            "side_info": "SPARKLING · THC SODA · EST. 2026"
+          }
+        },
+        {
+          "type": "can",
+          "settings": {
+            "chapter": "The can",
+            "color_scheme": "scheme-3",
+            "eyebrow": "The can",
+            "heading": "Cold, crisp,<br><em>unmistakably canna.</em>",
+            "text": "<p>A 355ml hit of silver, chill, and five milligrams of good mood. Crack it, sip it, share it — this is the can that started the whole thing.</p>",
+            "spec_1_value": "355",
+            "spec_1_label": "ML",
+            "spec_2_value": "35",
+            "spec_2_label": "CAL",
+            "spec_3_value": "5",
+            "spec_3_label": "MG THC",
+            "spec_4_value": "0",
+            "spec_4_label": "HANGOVER",
+            "hint": "Drag to spin",
+            "ticker": "COLD · CRISP · CANNA · COLD · CRISP · CANNA",
+            "texture": "",
+            "fallback": "",
+            "alt": "Silver can of Cannapop sparkling THC soda",
+            "height": 460,
+            "intro_spin": false,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.4,
+            "pitch": -0.1,
+            "glow": true
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "chapter": "Balance",
+            "color_scheme": "scheme-4",
+            "eyebrow": "Reason 01 — Balance",
+            "heading": "Premium THC,<br><em>Perfectly</em> Balanced",
+            "text": "<p>Each sip of Cannapop delivers a smooth, consistent THC experience — no harsh hits, no guessing games. Just chill, the way it should feel.</p>",
+            "art": "leaf",
+            "image": "",
+            "art_color": "#111111",
+            "stat_1_value": "5",
+            "stat_1_label": "mg THC",
+            "stat_2_value": "25",
+            "stat_2_label": "mg CBD",
+            "stat_3_value": "<2",
+            "stat_3_label": "g sugar",
+            "chips": "",
+            "badge": "Third-party tested, every batch",
+            "cta_label": "",
+            "cta_link": ""
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "chapter": "Real stuff",
+            "color_scheme": "scheme-5",
+            "eyebrow": "Reason 02 — Real stuff",
+            "heading": "Real Ingredients,<br><em>Real</em> Flavor",
+            "text": "<p>Botanical extracts &amp; natural fruit. We use real fruit flavors, botanical extracts, and no artificial sweeteners. Tastes like soda — feels like zen.</p>",
+            "art": "orange",
+            "image": "",
+            "art_color": "#F76437",
+            "stat_1_value": "",
+            "stat_1_label": "",
+            "stat_2_value": "",
+            "stat_2_label": "",
+            "stat_3_value": "",
+            "stat_3_label": "",
+            "chips": "Cucumber, Lime, Yuzu, Mint, No fake stuff",
+            "badge": "",
+            "cta_label": "Meet the shots",
+            "cta_link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

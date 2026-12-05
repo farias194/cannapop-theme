@@ -1,0 +1,162 @@
+<section
+  class="collection-page color-{{ section.settings.color_scheme }}"
+  style="
+    --collection-padding-top: {{ section.settings.padding_top }}px;
+    --collection-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --collection-columns: {{ section.settings.columns }};
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="page-width">
+    <header class="collection-page__header">
+      <p class="collection-page__eyebrow">{{ 'collections.title' | t }}</p>
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="collection-page__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="collection-page__grid">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="collection-page__empty">
+          <p>{{ 'collections.empty' | t }}</p>
+          <a class="button button--lime" href="{{ routes.all_products_collection_url }}">{{ 'general.view_all' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.collection-page {
+  padding-block: var(--collection-padding-top) var(--collection-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.collection-page__header {
+  max-width: 900px;
+  margin-block-end: var(--space-2xl);
+}
+
+.collection-page__eyebrow {
+  margin-block-end: var(--space-sm);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.collection-page__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-lg);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+}
+
+.collection-page__description {
+  max-width: 60ch;
+  margin-block-start: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.collection-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-sm);
+}
+
+.collection-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-2xl);
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+}
+
+@media (min-width: 760px) {
+  .collection-page__grid {
+    gap: var(--space-xl) var(--space-lg);
+  }
+}
+
+@media (min-width: 980px) {
+  .collection-page__grid {
+    grid-template-columns: repeat(var(--collection-columns, 3), minmax(0, 1fr));
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_collection.settings.color_scheme.label",
+      "default": "scheme-6"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_collection.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "label": "t:sections.main_collection.settings.per_page.label",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.main_collection.settings.columns.label",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.main_collection.settings.padding_top.label",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.main_collection.settings.padding_bottom.label",
+      "default": 110
+    }
+  ]
+}
+{% endschema %}

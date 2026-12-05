@@ -1,0 +1,592 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading_size": "xl",
+        "layout_flip": false,
+        "min_height": 100,
+        "ellipse_color": "#F76437",
+        "ellipse_scale": 100,
+        "ellipse_rotation": -7,
+        "show_swoosh": true,
+        "show_foot": true,
+        "footnote": "Small batches. Big feelings. 21+ only, obviously.",
+        "scroll_label": "Scroll to sip",
+        "scroll_link": "#shop"
+      },
+      "blocks": {
+        "hero_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "THC-infused sparkling soda",
+            "tag": "p",
+            "style": "eyebrow",
+            "show_dot": true,
+            "align": "left"
+          }
+        },
+        "hero_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Pop Open a New<br>State of <em>Mind.</em>",
+            "tag": "h1",
+            "style": "display",
+            "show_dot": false,
+            "align": "left"
+          }
+        },
+        "hero_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Refreshing taste, mellow energy. A cannabis-infused soda that’s all about feel-good fizz and fun times.</p>",
+            "style": "lede",
+            "max_width": 44,
+            "align": "left"
+          }
+        },
+        "hero_4": {
+          "type": "button",
+          "settings": {
+            "label": "Shop the lineup",
+            "link": "/collections/all",
+            "style": "lime",
+            "icon": "arrow",
+            "full_width": false,
+            "open_new_tab": false
+          }
+        },
+        "hero_5": {
+          "type": "button",
+          "settings": {
+            "label": "Why canna",
+            "link": "#why",
+            "style": "ghost",
+            "icon": "none",
+            "full_width": false,
+            "open_new_tab": false
+          }
+        },
+        "hero_6": {
+          "type": "spec-bar",
+          "settings": {
+            "style": "default",
+            "value_1": "5MG",
+            "label_1": "THC",
+            "value_2": "25MG",
+            "label_2": "CBD",
+            "value_3": "35",
+            "label_3": "CAL",
+            "value_4": "0",
+            "label_4": "HANGOVER"
+          }
+        },
+        "hero_7": {
+          "type": "can-3d",
+          "settings": {
+            "texture": "",
+            "fallback": "",
+            "alt": "Silver can of Cannapop sparkling soda",
+            "height": 560,
+            "intro_spin": true,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.4,
+            "pitch": 0,
+            "glow": true
+          }
+        },
+        "hero_8": {
+          "type": "badge",
+          "settings": {
+            "style": "sticker",
+            "text": "5MG THC",
+            "eyebrow": "No. 01 · in stock",
+            "title": "Cucumber Lime Calm",
+            "price": "$7.99",
+            "ring_text": "",
+            "value": "",
+            "suffix": "",
+            "rotation": -4,
+            "size": 86,
+            "rotate_ring": true
+          }
+        },
+        "hero_9": {
+          "type": "badge",
+          "settings": {
+            "style": "seal",
+            "text": "",
+            "eyebrow": "",
+            "title": "",
+            "price": "",
+            "ring_text": "POP · SIP · RELAX · FEEL GOOD · CANNA · ENJOY ·",
+            "value": "5",
+            "suffix": "MG",
+            "rotation": 9,
+            "size": 86,
+            "rotate_ring": true
+          }
+        }
+      },
+      "block_order": [
+        "hero_1",
+        "hero_2",
+        "hero_3",
+        "hero_4",
+        "hero_5",
+        "hero_6",
+        "hero_7",
+        "hero_8",
+        "hero_9"
+      ]
+    },
+    "hero_marquee": {
+      "type": "marquee",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "speed": 38,
+        "direction": "normal",
+        "separator": "star",
+        "pause_on_hover": true,
+        "padding_block": 12
+      },
+      "blocks": {
+        "hero_marquee_1": {
+          "type": "text",
+          "settings": {
+            "text": "5MG THC"
+          }
+        },
+        "hero_marquee_2": {
+          "type": "text",
+          "settings": {
+            "text": "Real fruit, no fake stuff"
+          }
+        },
+        "hero_marquee_3": {
+          "type": "text",
+          "settings": {
+            "text": "Feel-good fizz"
+          }
+        },
+        "hero_marquee_4": {
+          "type": "text",
+          "settings": {
+            "text": "No hangover"
+          }
+        },
+        "hero_marquee_5": {
+          "type": "text",
+          "settings": {
+            "text": "Small batch"
+          }
+        },
+        "hero_marquee_6": {
+          "type": "text",
+          "settings": {
+            "text": "21+"
+          }
+        }
+      },
+      "block_order": [
+        "hero_marquee_1",
+        "hero_marquee_2",
+        "hero_marquee_3",
+        "hero_marquee_4",
+        "hero_marquee_5",
+        "hero_marquee_6"
+      ]
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "art_height": 620,
+        "padding_top": 100,
+        "padding_bottom": 110,
+        "product": ""
+      },
+      "blocks": {
+        "product_1": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Featured collection / No. 01",
+            "show_dot": true
+          }
+        },
+        "product_2": {
+          "type": "title",
+          "settings": {
+            "heading": "Cucumber Lime<br><em>Calm</em>",
+            "tag": "h2"
+          }
+        },
+        "product_3": {
+          "type": "price",
+          "settings": {
+            "placeholder_price": "$7.99",
+            "note": "ea · 355ml",
+            "show_pack_note": true,
+            "pack_note": "4-pack $27.99"
+          }
+        },
+        "product_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Cucumber, lime, and a whisper of mint. Crisp, clean, and built for slow afternoons — five milligrams of calm in every can.</p>"
+          }
+        },
+        "product_5": {
+          "type": "flavor_switcher",
+          "settings": {
+            "heading": "Choose a flavor",
+            "show_swatch": true
+          }
+        },
+        "product_6": {
+          "type": "quantity"
+        },
+        "product_7": {
+          "type": "buy_buttons",
+          "settings": {
+            "add_label": "Add to cart",
+            "buy_label": "Buy now",
+            "show_price": true
+          }
+        },
+        "product_8": {
+          "type": "note",
+          "settings": {
+            "text": "Ships chilled. Free shipping over $60. Lab tested, always."
+          }
+        },
+        "product_9": {
+          "type": "accordion",
+          "settings": {
+            "heading": "What’s inside",
+            "content": "<p>Carbonated water, cucumber essence, cold-pressed lime, botanical blend (mint, basil, coriander), hemp-derived THC (5mg), broad-spectrum CBD (25mg), monk fruit. Nothing artificial — ever.</p>",
+            "open_by_default": true
+          }
+        },
+        "product_10": {
+          "type": "accordion",
+          "settings": {
+            "heading": "The numbers",
+            "content": "<p>Serving 355 ml · Calories 35 · Sugar 2 g · THC 5 mg · CBD 25 mg · Alcohol 0%</p>",
+            "open_by_default": false
+          }
+        },
+        "product_11": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How it hits",
+            "content": "<p>A gentle, social lift that shows up in about 20 minutes and settles into a soft body buzz. Start with half a can if it’s your first rodeo. Effects can last 4–6 hours.</p>",
+            "open_by_default": false
+          }
+        },
+        "product_12": {
+          "type": "can",
+          "settings": {
+            "fallback": "",
+            "alt": "Can of Cannapop sparkling THC soda",
+            "height": 500,
+            "intro_spin": false,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.6,
+            "pitch": -0.1,
+            "glow": true
+          }
+        },
+        "product_13": {
+          "type": "badge",
+          "settings": {
+            "label": "serve",
+            "emphasis": "ice cold",
+            "size": 88,
+            "rotation": 8,
+            "background": "#153304",
+            "text_color": "#DAF93F"
+          }
+        },
+        "product_14": {
+          "type": "callout",
+          "settings": {
+            "text": "5mg THC · 25mg CBD",
+            "background": "#153304",
+            "text_color": "#DAF93F"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5",
+        "product_6",
+        "product_7",
+        "product_8",
+        "product_9",
+        "product_10",
+        "product_11",
+        "product_12",
+        "product_13",
+        "product_14"
+      ]
+    },
+    "why": {
+      "type": "why-story",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "panel_scroll": 100,
+        "hint_text": "Scroll to explore"
+      },
+      "blocks": {
+        "why_1": {
+          "type": "intro",
+          "settings": {
+            "chapter": "The why",
+            "color_scheme": "scheme-3",
+            "eyebrow": "The why",
+            "title": "Give us<br><em>Taste</em>",
+            "text": "<p>We made our drinks with <em>a lot</em> of love. Keep scrolling — we’ll show you.</p>",
+            "side_info": "SPARKLING · THC SODA · EST. 2026"
+          }
+        },
+        "why_2": {
+          "type": "can",
+          "settings": {
+            "chapter": "The can",
+            "color_scheme": "scheme-3",
+            "eyebrow": "The can",
+            "heading": "Cold, crisp,<br><em>unmistakably canna.</em>",
+            "text": "<p>A 355ml hit of silver, chill, and five milligrams of good mood. Crack it, sip it, share it — this is the can that started the whole thing.</p>",
+            "spec_1_value": "355",
+            "spec_1_label": "ML",
+            "spec_2_value": "35",
+            "spec_2_label": "CAL",
+            "spec_3_value": "5",
+            "spec_3_label": "MG THC",
+            "spec_4_value": "0",
+            "spec_4_label": "HANGOVER",
+            "hint": "Drag to spin",
+            "ticker": "COLD · CRISP · CANNA · COLD · CRISP · CANNA",
+            "texture": "",
+            "fallback": "",
+            "alt": "Silver can of Cannapop sparkling THC soda",
+            "height": 460,
+            "intro_spin": false,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.4,
+            "pitch": -0.1,
+            "glow": true
+          }
+        },
+        "why_3": {
+          "type": "reason",
+          "settings": {
+            "chapter": "Balance",
+            "color_scheme": "scheme-4",
+            "eyebrow": "Reason 01 — Balance",
+            "heading": "Premium THC,<br><em>Perfectly</em> Balanced",
+            "text": "<p>Each sip of Cannapop delivers a smooth, consistent THC experience — no harsh hits, no guessing games. Just chill, the way it should feel.</p>",
+            "art": "leaf",
+            "image": "",
+            "art_color": "#111111",
+            "stat_1_value": "5",
+            "stat_1_label": "mg THC",
+            "stat_2_value": "25",
+            "stat_2_label": "mg CBD",
+            "stat_3_value": "<2",
+            "stat_3_label": "g sugar",
+            "chips": "",
+            "badge": "Third-party tested, every batch",
+            "cta_label": "",
+            "cta_link": ""
+          }
+        },
+        "why_4": {
+          "type": "reason",
+          "settings": {
+            "chapter": "Real stuff",
+            "color_scheme": "scheme-5",
+            "eyebrow": "Reason 02 — Real stuff",
+            "heading": "Real Ingredients,<br><em>Real</em> Flavor",
+            "text": "<p>Botanical extracts &amp; natural fruit. We use real fruit flavors, botanical extracts, and no artificial sweeteners. Tastes like soda — feels like zen.</p>",
+            "art": "orange",
+            "image": "",
+            "art_color": "#F76437",
+            "stat_1_value": "",
+            "stat_1_label": "",
+            "stat_2_value": "",
+            "stat_2_label": "",
+            "stat_3_value": "",
+            "stat_3_label": "",
+            "chips": "Cucumber, Lime, Yuzu, Mint, No fake stuff",
+            "badge": "",
+            "cta_label": "Meet the shots",
+            "cta_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "why_1",
+        "why_2",
+        "why_3",
+        "why_4"
+      ]
+    },
+    "shots": {
+      "type": "shots",
+      "settings": {
+        "color_scheme": "scheme-6",
+        "eyebrow": "The mini collection · 2oz",
+        "count": "Three flavors, one mood.",
+        "title": "Shots",
+        "subtitle": "<p><em>for a quick<br>pick me up</em></p>",
+        "aside_text": "<p>Cold-pressed, small-batch, and pocket-sized. A little lift for whenever the mood needs a nudge.</p>",
+        "aside_link_label": "View all collections",
+        "aside_link": "#shop",
+        "heading_size": "xl",
+        "show_bottle": true,
+        "bottle_tag": "2 oz · 5 mg",
+        "bottle_width": 160,
+        "bottle_glow": "#DAF93F",
+        "columns": 3,
+        "gap": 2,
+        "card_padding": 28,
+        "card_min_height": 600,
+        "add_to_cart_label": "Add to bag",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "shots_1": {
+          "type": "shot",
+          "settings": {
+            "index": "01",
+            "size": "2 OZ",
+            "name": "Boldy",
+            "flavor": "Blue razz · 5MG THC",
+            "copy": "<p>A bright blue-razz rush with a soft landing. Relax with our carefully brewed drink — built to mellow you out.</p>",
+            "price_override": "$4.99",
+            "background": "#5682FD",
+            "name_color": "#A21BFF",
+            "copy_color": "#3C0B66",
+            "border_color": "#153304",
+            "button_text_color": "#FFFFFF"
+          }
+        },
+        "shots_2": {
+          "type": "shot",
+          "settings": {
+            "index": "02",
+            "size": "2 OZ",
+            "name": "Shordie",
+            "flavor": "Strawberry shortcake · 5MG THC",
+            "copy": "<p>Strawberry up front, cream on the finish. Goes down dangerously easy — sip slow and let it settle.</p>",
+            "price_override": "$4.99",
+            "background": "#FFC5C5",
+            "name_color": "#ED435A",
+            "copy_color": "#6B1E2D",
+            "border_color": "#153304",
+            "button_text_color": "#FFFFFF"
+          }
+        },
+        "shots_3": {
+          "type": "shot",
+          "settings": {
+            "index": "03",
+            "size": "2 OZ",
+            "name": "Relax",
+            "flavor": "Cucumber lime · 5MG THC",
+            "copy": "<p>The original, in miniature. Cucumber-lime calm for a quick reset — relax with our carefully brewed drink.</p>",
+            "price_override": "$4.99",
+            "background": "#DAF93F",
+            "name_color": "#3C8614",
+            "copy_color": "#2C5D10",
+            "border_color": "#153304",
+            "button_text_color": "#DAF93F"
+          }
+        }
+      },
+      "block_order": [
+        "shots_1",
+        "shots_2",
+        "shots_3"
+      ]
+    },
+    "shots_marquee": {
+      "type": "marquee",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "speed": 30,
+        "direction": "normal",
+        "separator": "star",
+        "pause_on_hover": true,
+        "padding_block": 12
+      },
+      "blocks": {
+        "shots_marquee_1": {
+          "type": "text",
+          "settings": {
+            "text": "5MG THC"
+          }
+        },
+        "shots_marquee_2": {
+          "type": "text",
+          "settings": {
+            "text": "Real fruit, no fake stuff"
+          }
+        },
+        "shots_marquee_3": {
+          "type": "text",
+          "settings": {
+            "text": "Feel-good fizz"
+          }
+        },
+        "shots_marquee_4": {
+          "type": "text",
+          "settings": {
+            "text": "No hangover"
+          }
+        },
+        "shots_marquee_5": {
+          "type": "text",
+          "settings": {
+            "text": "Small batch"
+          }
+        },
+        "shots_marquee_6": {
+          "type": "text",
+          "settings": {
+            "text": "21+"
+          }
+        }
+      },
+      "block_order": [
+        "shots_marquee_1",
+        "shots_marquee_2",
+        "shots_marquee_3",
+        "shots_marquee_4",
+        "shots_marquee_5",
+        "shots_marquee_6"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "hero_marquee",
+    "featured_product",
+    "why",
+    "shots",
+    "shots_marquee"
+  ]
+}

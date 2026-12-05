@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "media_width": 50,
+        "show_vendor": true,
+        "show_sku": true,
+        "show_description": true,
+        "padding_top": 100,
+        "padding_bottom": 110
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

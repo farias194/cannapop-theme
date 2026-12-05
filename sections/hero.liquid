@@ -1,0 +1,620 @@
+{%- liquid
+  assign hero_heading_size = 'var(--type-hero)'
+  case section.settings.heading_size
+    when 's'
+      assign hero_heading_size = 'var(--type-heading-s)'
+    when 'm'
+      assign hero_heading_size = 'var(--type-heading-m)'
+    when 'l'
+      assign hero_heading_size = 'var(--type-heading-l)'
+  endcase
+  assign ellipse_scale = section.settings.ellipse_scale | divided_by: 100.0
+-%}
+<section
+  class="hero color-{{ section.settings.color_scheme }}{% if section.settings.layout_flip %} hero--flip{% endif %}"
+  style="
+    --hero-min-height: {{ section.settings.min_height }}svh;
+    --hero-heading-size: {{ hero_heading_size }};
+    --hero-ellipse-scale: {{ ellipse_scale }};
+    --hero-ellipse-rotation: {{ section.settings.ellipse_rotation }}deg;
+    --hero-ellipse-color: {{ section.settings.ellipse_color }};
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__glow"></div>
+    <div class="hero__ring"></div>
+  </div>
+
+  <div class="hero__inner page-width">
+    <reveal-group class="hero__blocks">
+      <div class="hero__stage-decor" aria-hidden="true">
+        <div class="hero__blobwrap">
+          <svg class="hero__blob" viewBox="0 0 640 600" fill="none">
+            <path
+              d="M320.0,62.2 C361.7,62.5 407.7,74.2 444.4,90.1 C481.1,106.0 513.6,131.2 540.0,157.5 C566.4,183.7 591.9,215.0 602.8,247.6 C613.6,280.1 614.6,319.8 605.0,352.9 C595.4,385.9 572.1,419.8 545.3,446.0 C518.6,472.2 481.9,495.8 444.4,509.8 C406.8,523.8 361.6,529.9 320.0,530.2 C278.4,530.5 232.9,525.3 194.5,511.8 C156.1,498.3 115.2,475.9 89.6,449.3 C64.1,422.6 48.9,385.1 41.2,351.7 C33.5,318.3 34.5,281.6 43.4,248.7 C52.4,215.8 69.8,181.0 95.0,154.2 C120.2,127.4 156.9,103.5 194.4,88.1 C231.9,72.8 278.3,61.9 320.0,62.2 Z"
+              fill="{{ section.settings.ellipse_color }}"
+            />
+          </svg>
+          <svg class="hero__orbit" viewBox="0 0 300 300" fill="none">
+            <circle cx="150" cy="150" r="118" stroke="currentColor" stroke-width="24"/>
+          </svg>
+          {%- if section.settings.show_swoosh -%}
+            <svg class="hero__swoosh" viewBox="0 0 520 560" fill="none">
+              <path d="M-30 400 C 110 430, 165 330, 120 170 C 95 80, 200 40, 300 70" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M60 540 C 220 530, 300 470, 330 330" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {% content_for 'blocks' %}
+    </reveal-group>
+
+    {%- if section.settings.show_foot -%}
+      <div class="hero__foot">
+        {%- if section.settings.footnote != blank -%}
+          <p class="hero__foot-note">
+            <span class="dot" aria-hidden="true"></span>
+            {{ section.settings.footnote }}
+          </p>
+        {%- endif -%}
+        {%- if section.settings.scroll_label != blank and section.settings.scroll_link != blank -%}
+          <a class="hero__scroll" href="{{ section.settings.scroll_link | escape }}">
+            <span>{{ section.settings.scroll_label }}</span>
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script type="module" src="{{ 'reveal.js' | asset_url }}"></script>
+<script type="module" src="{{ 'can-3d.js' | asset_url }}"></script>
+
+{% stylesheet %}
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--hero-min-height, 100svh);
+  overflow: hidden;
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--space-lg);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  width: 90vw;
+  height: 90vw;
+  max-width: 1050px;
+  max-height: 1050px;
+  right: -16vw;
+  top: -24vw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    transparent 66%
+  );
+}
+
+.hero__ring {
+  position: absolute;
+  left: -26vw;
+  bottom: -30vw;
+  width: 80vw;
+  height: 80vw;
+  max-width: 900px;
+  max-height: 900px;
+  border: var(--border-width) solid var(--color-border-soft);
+  border-radius: 50%;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hero__blocks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-block: auto;
+  padding-inline-end: 46%;
+}
+
+.hero__blocks > .block-heading,
+.hero__blocks > .block-text,
+.hero__blocks > .spec-bar {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 100%;
+}
+
+.hero__blocks > .button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+
+.hero__blocks > .block-text {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.hero .block-text .rte {
+  max-width: var(--block-text-width, none);
+}
+
+.hero .block-heading--display .block-heading__text {
+  font-size: var(--hero-heading-size);
+}
+
+.hero__blocks > .spec-bar {
+  margin-block-start: var(--space-sm);
+}
+
+.hero__stage-decor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 46%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__blobwrap {
+  position: absolute;
+  inset: -7% -14%;
+  display: grid;
+  place-items: center;
+}
+
+.hero__blob {
+  width: calc(96% * var(--hero-ellipse-scale));
+  height: auto;
+  transform: rotate(var(--hero-ellipse-rotation));
+}
+
+.hero__orbit {
+  position: absolute;
+  width: 36%;
+  left: 2%;
+  top: 6%;
+  color: var(--color-accent);
+  transform: rotate(-24deg);
+}
+
+.hero__swoosh {
+  position: absolute;
+  width: 90%;
+  left: -8%;
+  top: 10%;
+  color: var(--color-accent);
+  transform: rotate(-3deg);
+}
+
+.hero__blocks > .can-3d {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  z-index: 2;
+  display: block;
+  height: min(var(--can-height), 66svh);
+  transform: translateY(-50%) rotate(-2deg);
+}
+
+.hero__blocks > .badge {
+  position: absolute;
+  z-index: 3;
+}
+
+.hero__blocks > .badge--sticker {
+  right: 26%;
+  bottom: 10%;
+}
+
+.hero__blocks > .badge--seal {
+  right: 2%;
+  top: 2%;
+}
+
+.hero__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.hero__foot-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero__foot-note .dot {
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  background: var(--color-heading);
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  position: relative;
+  display: block;
+  width: var(--space-3xl);
+  height: var(--border-width);
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-heading);
+  transform: translateX(-100%);
+  animation: hero-scroll var(--duration-scroll) var(--ease-in-out) infinite;
+}
+
+@keyframes hero-scroll {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (min-width: 980px) {
+  .hero--flip .hero__blocks {
+    padding-inline-start: 46%;
+    padding-inline-end: 0;
+  }
+
+  .hero--flip .hero__blocks > .can-3d {
+    left: 4%;
+    right: auto;
+    transform: translateY(-50%) rotate(2deg);
+  }
+
+  .hero--flip .hero__stage-decor {
+    left: 0;
+    right: auto;
+  }
+
+  .hero--flip .hero__blocks > .badge--sticker {
+    left: 24%;
+    right: auto;
+  }
+
+  .hero--flip .hero__blocks > .badge--seal {
+    left: 2%;
+    right: auto;
+  }
+}
+
+@media (max-width: 979px) {
+  .hero {
+    padding-block-start: calc(var(--nav-height) + var(--space-2xl));
+  }
+
+  .hero__blocks {
+    display: block;
+    padding-inline-end: 0;
+  }
+
+  .hero__stage-decor {
+    display: none;
+  }
+
+  .hero__blocks > .block-heading,
+  .hero__blocks > .block-text,
+  .hero__blocks > .spec-bar {
+    margin-block-end: var(--space-md);
+  }
+
+  .hero__blocks > .button {
+    margin-block-end: var(--space-sm);
+    margin-inline-end: var(--space-xs);
+  }
+
+  .hero__blocks > .can-3d {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: block;
+    height: min(var(--can-height), 46svh);
+    margin-inline: auto;
+    margin-block: var(--space-lg);
+    transform: none;
+  }
+
+  .hero__blocks > .can-3d::before {
+    content: "";
+    position: absolute;
+    inset: 8% -18%;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--hero-ellipse-color);
+    transform: rotate(var(--hero-ellipse-rotation)) scale(var(--hero-ellipse-scale));
+  }
+
+  .hero__blocks > .badge {
+    position: relative;
+    inset: auto;
+    margin-block-start: var(--space-sm);
+    margin-inline-end: var(--space-sm);
+  }
+
+  .hero__foot {
+    flex-wrap: wrap;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.hero.settings.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.hero.settings.heading_size.label",
+      "options": [
+        { "value": "s", "label": "t:sections.hero.settings.heading_size.options.s" },
+        { "value": "m", "label": "t:sections.hero.settings.heading_size.options.m" },
+        { "value": "l", "label": "t:sections.hero.settings.heading_size.options.l" },
+        { "value": "xl", "label": "t:sections.hero.settings.heading_size.options.xl" }
+      ],
+      "default": "xl"
+    },
+    {
+      "type": "checkbox",
+      "id": "layout_flip",
+      "label": "t:sections.hero.settings.layout_flip.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 60,
+      "max": 100,
+      "step": 1,
+      "unit": "svh",
+      "label": "t:sections.hero.settings.min_height.label",
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "ellipse_color",
+      "label": "t:sections.hero.settings.ellipse_color.label",
+      "default": "#F76437"
+    },
+    {
+      "type": "range",
+      "id": "ellipse_scale",
+      "min": 60,
+      "max": 120,
+      "step": 1,
+      "unit": "%",
+      "label": "t:sections.hero.settings.ellipse_scale.label",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "ellipse_rotation",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "deg",
+      "label": "t:sections.hero.settings.ellipse_rotation.label",
+      "default": -7
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swoosh",
+      "label": "t:sections.hero.settings.show_swoosh.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_foot",
+      "label": "t:sections.hero.settings.show_foot.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "t:sections.hero.settings.footnote.label",
+      "default": "Small batches. Big feelings. 21+ only, obviously."
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "t:sections.hero.settings.scroll_label.label",
+      "default": "Scroll to sip"
+    },
+    {
+      "type": "text",
+      "id": "scroll_link",
+      "label": "t:sections.hero.settings.scroll_link.label",
+      "default": "#shop"
+    }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.hero.presets.name",
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "THC-infused sparkling soda",
+            "tag": "p",
+            "style": "eyebrow",
+            "show_dot": true,
+            "align": "left"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "Pop Open a New<br>State of <em>Mind.</em>",
+            "tag": "h1",
+            "style": "display",
+            "show_dot": false,
+            "align": "left"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>Refreshing taste, mellow energy. A cannabis-infused soda that’s all about feel-good fizz and fun times.</p>",
+            "style": "lede",
+            "max_width": 44,
+            "align": "left"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Shop the lineup",
+            "link": "/collections/all",
+            "style": "lime",
+            "icon": "arrow",
+            "full_width": false,
+            "open_new_tab": false
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Why canna",
+            "link": "#why",
+            "style": "ghost",
+            "icon": "none",
+            "full_width": false,
+            "open_new_tab": false
+          }
+        },
+        {
+          "type": "spec-bar",
+          "settings": {
+            "style": "default",
+            "value_1": "5MG",
+            "label_1": "THC",
+            "value_2": "25MG",
+            "label_2": "CBD",
+            "value_3": "35",
+            "label_3": "CAL",
+            "value_4": "0",
+            "label_4": "HANGOVER"
+          }
+        },
+        {
+          "type": "can-3d",
+          "settings": {
+            "texture": "",
+            "fallback": "",
+            "alt": "Silver can of Cannapop sparkling soda",
+            "height": 560,
+            "intro_spin": true,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.4,
+            "pitch": 0,
+            "glow": true
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "style": "sticker",
+            "text": "5MG THC",
+            "eyebrow": "No. 01 · in stock",
+            "title": "Cucumber Lime Calm",
+            "price": "$7.99",
+            "ring_text": "",
+            "value": "",
+            "suffix": "",
+            "rotation": -4,
+            "size": 86,
+            "rotate_ring": true
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "style": "seal",
+            "text": "",
+            "eyebrow": "",
+            "title": "",
+            "price": "",
+            "ring_text": "POP · SIP · RELAX · FEEL GOOD · CANNA · ENJOY ·",
+            "value": "5",
+            "suffix": "MG",
+            "rotation": 9,
+            "size": 86,
+            "rotate_ring": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

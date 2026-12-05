@@ -1,0 +1,100 @@
+{%- liquid
+  assign image = block.settings.image
+  assign image_alt = block.settings.alt | default: image.alt
+  assign loading = block.settings.loading
+-%}
+<div
+  class="block-image block-image--{{ block.settings.aspect_ratio }} align-{{ block.settings.align }}"
+  style="--image-width: {{ block.settings.width }}%;"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+  <div class="block-image__media">
+    {%- if image != blank -%}
+      <img
+        src="{{ image | image_url: width: 1600 }}"
+        srcset="
+          {{ image | image_url: width: 400 }} 400w,
+          {{ image | image_url: width: 800 }} 800w,
+          {{ image | image_url: width: 1200 }} 1200w,
+          {{ image | image_url: width: 1600 }} 1600w
+        "
+        sizes="(min-width: 980px) 50vw, 100vw"
+        width="{{ image.width }}"
+        height="{{ image.height }}"
+        alt="{{ image_alt | escape }}"
+        loading="{{ loading }}"
+      >
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  {%- if block.settings.link != blank -%}</a>{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.image.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.image.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:blocks.image.settings.alt.label",
+      "info": "t:blocks.image.settings.alt.info"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:blocks.image.settings.link.label"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "t:blocks.image.settings.aspect_ratio.label",
+      "options": [
+        { "value": "natural", "label": "t:blocks.image.settings.aspect_ratio.options.natural" },
+        { "value": "square", "label": "t:blocks.image.settings.aspect_ratio.options.square" },
+        { "value": "portrait", "label": "t:blocks.image.settings.aspect_ratio.options.portrait" },
+        { "value": "landscape", "label": "t:blocks.image.settings.aspect_ratio.options.landscape" }
+      ],
+      "default": "natural"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "min": 25,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "t:blocks.image.settings.width.label",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "t:blocks.image.settings.align.label",
+      "options": [
+        { "value": "left", "label": "t:blocks.image.settings.align.options.left" },
+        { "value": "center", "label": "t:blocks.image.settings.align.options.center" },
+        { "value": "right", "label": "t:blocks.image.settings.align.options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "loading",
+      "label": "t:blocks.image.settings.loading.label",
+      "options": [
+        { "value": "lazy", "label": "t:blocks.image.settings.loading.options.lazy" },
+        { "value": "eager", "label": "t:blocks.image.settings.loading.options.eager" }
+      ],
+      "default": "lazy"
+    }
+  ]
+}
+{% endschema %}

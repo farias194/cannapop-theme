@@ -1,0 +1,68 @@
+{
+  "type": "footer",
+  "name": "t:sections.footer.name",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "about": {
+          "type": "richtext",
+          "settings": {
+            "heading": "About",
+            "content": "<p>Small-batch sparkling soda for people who like their calm with a little fizz.</p>"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Stay in the loop",
+            "text": "<p>New drops, small-batch flavours, and the occasional good idea.</p>"
+          }
+        },
+        "legal": {
+          "type": "legal",
+          "settings": {
+            "text": "<p>© Cannapop. All rights reserved. 21+ only.</p>",
+            "show_policy_links": true
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "about",
+        "newsletter",
+        "legal"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7",
+        "wordmark_text": "canna",
+        "wordmark_scale": 100,
+        "wordmark_gradient_start": "#3C8614",
+        "wordmark_gradient_middle": "#2C5D10",
+        "wordmark_gradient_end": "#1B3A0A",
+        "columns": 4,
+        "padding_top": 80,
+        "padding_bottom": 24,
+        "show_top_border": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

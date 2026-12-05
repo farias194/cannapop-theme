@@ -1,0 +1,499 @@
+{%- liquid
+  assign wordmark_scale = section.settings.wordmark_scale | divided_by: 100.0
+-%}
+<footer
+  class="footer color-{{ section.settings.color_scheme }}{% if section.settings.show_top_border %} footer--bordered{% endif %}"
+  style="
+    --footer-columns: {{ section.settings.columns }};
+    --footer-padding-top: {{ section.settings.padding_top }}px;
+    --footer-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --footer-wordmark-scale: {{ wordmark_scale }};
+    --footer-wordmark-1: {{ section.settings.wordmark_gradient_start }};
+    --footer-wordmark-2: {{ section.settings.wordmark_gradient_middle }};
+    --footer-wordmark-3: {{ section.settings.wordmark_gradient_end }};
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="footer__inner page-width">
+    <div class="footer__blocks">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'link_column' -%}
+            <div class="footer-block footer-block--links" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer-block__heading">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul class="footer__menu">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a class="footer__link" href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+
+          {%- when 'newsletter' -%}
+            <div class="footer-block footer-block--newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer-block__heading footer-block__heading--display">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="footer__text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- form 'customer', class: 'footer__newsletter-form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="footer__field">
+                  <label class="visually-hidden" for="NewsletterEmail-{{ block.id }}">
+                    {{- 'newsletter.email' | t -}}
+                  </label>
+                  <input
+                    id="NewsletterEmail-{{ block.id }}"
+                    class="footer__input"
+                    type="email"
+                    name="contact[email]"
+                    value="{{ form.email }}"
+                    placeholder="{{ 'newsletter.email' | t }}"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    required
+                  >
+                  <button class="footer__submit" type="submit" aria-label="{{ 'newsletter.submit' | t }}">
+                    {% render 'icon', name: 'arrow' %}
+                  </button>
+                </div>
+                {%- if form.errors -%}
+                  <div class="footer__message" role="alert">
+                    {{ form.errors | default_errors }}
+                  </div>
+                {%- endif -%}
+                {%- if form.posted_successfully? -%}
+                  <div class="footer__message" role="status">
+                    {{ 'newsletter.success' | t }}
+                  </div>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'richtext' -%}
+            <div class="footer-block footer-block--richtext" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer-block__heading">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.content != blank -%}
+                <div class="footer__text rte">{{ block.settings.content }}</div>
+              {%- endif -%}
+            </div>
+
+          {%- when 'legal' -%}
+            <div class="footer-block footer-block--legal" {{ block.shopify_attributes }}>
+              {%- if block.settings.text != blank -%}
+                <div class="footer__legal-text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- if block.settings.show_policy_links -%}
+                <ul class="footer__policies">
+                  {%- if shop.privacy_policy != blank -%}
+                    <li><a class="footer__policy" href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a></li>
+                  {%- endif -%}
+                  {%- if shop.terms_of_service != blank -%}
+                    <li><a class="footer__policy" href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title }}</a></li>
+                  {%- endif -%}
+                  {%- if shop.refund_policy != blank -%}
+                    <li><a class="footer__policy" href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a></li>
+                  {%- endif -%}
+                  {%- if shop.shipping_policy != blank -%}
+                    <li><a class="footer__policy" href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a></li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+            </div>
+
+          {%- when '@app' -%}
+            <div class="footer-block footer-block--app" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">
+      <span class="footer__wordmark-text">{{ section.settings.wordmark_text }}</span>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+.footer {
+  overflow: hidden;
+  padding-block: var(--footer-padding-top) var(--footer-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.footer--bordered {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.footer__blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap) var(--space-xl);
+  padding-block-end: var(--space-2xl);
+}
+
+.footer-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.footer-block__heading {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.footer-block__heading--display {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-price);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+  text-transform: none;
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer__link {
+  display: inline-block;
+  padding-block: var(--space-3xs);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer__link:hover {
+  color: var(--color-heading);
+}
+
+.footer__text {
+  color: var(--color-text-muted);
+  font-size: var(--type-body);
+  line-height: var(--body-line-height);
+}
+
+.footer__newsletter-form {
+  margin-block-start: var(--space-xs);
+}
+
+.footer__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.footer__input {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--space-xs);
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.footer__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.footer__field:focus-within {
+  border-color: var(--color-focus);
+}
+
+.footer__submit {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  flex: none;
+  border: var(--border-width) solid var(--color-outline);
+  border-radius: var(--radius-pill);
+  color: var(--color-outline);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.footer__submit:hover {
+  background: var(--color-button-background);
+  color: var(--color-button-label);
+  border-color: var(--color-button-background);
+}
+
+.footer__message {
+  margin-block-start: var(--space-xs);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  line-height: 1.4;
+}
+
+.footer-block--legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.footer__legal-text {
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  line-height: 1.5;
+}
+
+.footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.footer__policy {
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer__policy:hover {
+  color: var(--color-heading);
+}
+
+.footer__wordmark {
+  overflow: hidden;
+  clip-path: inset(0 0 16% 0);
+}
+
+.footer__wordmark-text {
+  display: block;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-heading);
+  font-size: calc(var(--type-wordmark) * var(--footer-wordmark-scale));
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+  white-space: nowrap;
+  background-image: linear-gradient(
+    110deg,
+    var(--footer-wordmark-1),
+    var(--footer-wordmark-2),
+    var(--footer-wordmark-3)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (min-width: 600px) {
+  .footer__blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .footer__blocks {
+    grid-template-columns: repeat(var(--footer-columns), minmax(0, 1fr));
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.footer.settings.color_scheme.label",
+      "default": "scheme-7"
+    },
+    {
+      "type": "text",
+      "id": "wordmark_text",
+      "label": "t:sections.footer.settings.wordmark_text.label",
+      "default": "canna"
+    },
+    {
+      "type": "range",
+      "id": "wordmark_scale",
+      "min": 60,
+      "max": 120,
+      "step": 1,
+      "unit": "%",
+      "label": "t:sections.footer.settings.wordmark_scale.label",
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "wordmark_gradient_start",
+      "label": "t:sections.footer.settings.wordmark_gradient_start.label",
+      "default": "#3C8614"
+    },
+    {
+      "type": "color",
+      "id": "wordmark_gradient_middle",
+      "label": "t:sections.footer.settings.wordmark_gradient_middle.label",
+      "default": "#2C5D10"
+    },
+    {
+      "type": "color",
+      "id": "wordmark_gradient_end",
+      "label": "t:sections.footer.settings.wordmark_gradient_end.label",
+      "default": "#1B3A0A"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.footer.settings.columns.label",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.footer.settings.padding_top.label",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.footer.settings.padding_bottom.label",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_border",
+      "label": "t:sections.footer.settings.show_top_border.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "t:sections.footer.blocks.link_column.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.link_column.settings.heading.label",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer.blocks.link_column.settings.menu.label",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "t:sections.footer.blocks.newsletter.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.newsletter.settings.heading.label",
+          "default": "Stay in the loop"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.blocks.newsletter.settings.text.label",
+          "default": "<p>New drops, small-batch flavours, and the occasional good idea.</p>"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "name": "t:sections.footer.blocks.richtext.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.richtext.settings.heading.label",
+          "default": "About"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.footer.blocks.richtext.settings.content.label",
+          "default": "<p>Small-batch sparkling soda for people who like their calm with a little fizz.</p>"
+        }
+      ]
+    },
+    {
+      "type": "legal",
+      "name": "t:sections.footer.blocks.legal.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.blocks.legal.settings.text.label",
+          "default": "<p>© Cannapop. All rights reserved. 21+ only.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_policy_links",
+          "label": "t:sections.footer.blocks.legal.settings.show_policy_links.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "t:sections.footer.presets.name"
+    }
+  ]
+}
+{% endschema %}

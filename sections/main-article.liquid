@@ -1,0 +1,142 @@
+<article class="article-page color-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
+  <div class="page-width article-page__inner">
+    <header class="article-page__header">
+      <a class="article-page__blog-link" href="{{ blog.url }}">{{ blog.title }}</a>
+      <h1 class="article-page__title">{{ article.title }}</h1>
+      <p class="article-page__meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>
+        <span>{{ 'blog.by' | t }} {{ article.author }}</span>
+      </p>
+    </header>
+
+    {%- if article.image != blank -%}
+      <div class="article-page__media">
+        <img
+          src="{{ article.image | image_url: width: 1600 }}"
+          srcset="{{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1600 }} 1600w"
+          sizes="(min-width: 980px) 80vw, 100vw"
+          width="{{ article.image.width }}"
+          height="{{ article.image.height }}"
+          alt="{{ article.image.alt | default: article.title | escape }}"
+          loading="eager"
+        >
+      </div>
+    {%- endif -%}
+
+    <div class="article-page__content rte">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <ul class="article-page__tags">
+        {%- for tag in article.tags -%}
+          <li>{{ tag }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <a class="article-page__back" href="{{ blog.url }}">{{ 'blog.back' | t }}</a>
+  </div>
+</article>
+
+{% stylesheet %}
+.article-page {
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--section-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.article-page__inner {
+  max-width: 900px;
+}
+
+.article-page__blog-link {
+  display: inline-block;
+  margin-block-end: var(--space-md);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-transform: uppercase;
+}
+
+.article-page__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-lg);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: var(--display-line-height);
+}
+
+.article-page__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-sm);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.article-page__media {
+  overflow: hidden;
+  margin-block: var(--space-xl);
+  border-radius: var(--radius-card);
+}
+
+.article-page__media img {
+  width: 100%;
+  height: auto;
+}
+
+.article-page__content {
+  color: var(--color-body);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.article-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-xl);
+}
+
+.article-page__tags li {
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.article-page__back {
+  display: inline-block;
+  margin-block-start: var(--space-xl);
+  color: var(--color-outline);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-transform: uppercase;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main_article.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

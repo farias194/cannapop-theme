@@ -1,0 +1,1329 @@
+{%- liquid
+  assign product = section.settings.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign has_flavor = false
+  for block in section.blocks
+    if block.type == 'flavor_switcher'
+      assign has_flavor = true
+    endif
+  endfor
+-%}
+<section
+  class="fp color-{{ section.settings.color_scheme }}"
+  aria-label="{{ 'sections.featured_product.name' | t }}"
+  style="
+    --fp-padding-top: {{ section.settings.padding_top }}px;
+    --fp-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --fp-art-height: {{ section.settings.art_height }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  <featured-product
+    class="fp__inner"
+    data-added-message="{{ 'general.added_to_bag' | t }}"
+    data-error-message="{{ 'general.error' | t }}"
+  >
+    {%- capture head_blocks -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}
+            <div class="fp-eyebrow-wrap" {{ block.shopify_attributes }}>
+              <p class="fp-eyebrow">
+                {%- if block.settings.show_dot -%}
+                  <span class="fp-dot" aria-hidden="true"></span>
+                {%- endif -%}
+                {{ block.settings.text }}
+              </p>
+            </div>
+
+          {%- when 'title' -%}
+            <div class="fp-title-wrap" {{ block.shopify_attributes }}>
+              <{{ block.settings.tag }} class="fp-title">{{ block.settings.heading }}</{{ block.settings.tag }}>
+            </div>
+
+          {%- when 'price' -%}
+            <div class="fp-pricerow" {{ block.shopify_attributes }}>
+              {%- if product != blank and current_variant != blank -%}
+                <p class="fp-price">
+                  <span data-fp-price>{{ current_variant.price | money }}</span>
+                  {%- if block.settings.note != blank -%}
+                    <small>{{ block.settings.note }}</small>
+                  {%- endif -%}
+                </p>
+                {%- if current_variant.compare_at_price > current_variant.price -%}
+                  <span class="fp-compare" data-fp-compare>{{ current_variant.compare_at_price | money }}</span>
+                {%- else -%}
+                  <span class="fp-compare" data-fp-compare hidden></span>
+                {%- endif -%}
+              {%- else -%}
+                <p class="fp-price">
+                  <span>{{ block.settings.placeholder_price }}</span>
+                  {%- if block.settings.note != blank -%}
+                    <small>{{ block.settings.note }}</small>
+                  {%- endif -%}
+                </p>
+                <span class="fp-compare" data-fp-compare hidden></span>
+              {%- endif -%}
+              {%- if block.settings.show_pack_note and block.settings.pack_note != blank -%}
+                <span class="fp-pack">{{ block.settings.pack_note }}</span>
+              {%- endif -%}
+            </div>
+
+          {%- when 'text' -%}
+            <div class="fp-lede rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- capture buy_blocks -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'flavor_switcher' -%}
+            <div class="fp-flavors-wrap" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <p class="fp-label">{{ block.settings.heading }}</p>
+              {%- endif -%}
+              {%- if product != blank and product.variants.size > 0 -%}
+                <div class="fp-flavors" role="group" aria-label="{{ block.settings.heading | escape }}">
+                  {%- for variant in product.variants -%}
+                    {%- liquid
+                      assign variant_image = variant.featured_image | default: product.featured_image
+                      if variant_image != blank
+                        assign variant_image_url = variant_image | image_url: width: 1000
+                        assign variant_thumb = variant_image | image_url: width: 80
+                      else
+                        assign variant_image_url = 'can-texture.webp' | asset_url
+                        assign variant_thumb = ''
+                      endif
+                      assign variant_label = variant.title
+                      if variant.title == 'Default Title'
+                        assign variant_label = product.title
+                      endif
+                    -%}
+                    <label class="fp-flavor">
+                      <input
+                        class="visually-hidden"
+                        type="radio"
+                        name="id"
+                        value="{{ variant.id }}"
+                        data-variant
+                        data-price="{{ variant.price | money }}"
+                        data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                        data-image="{{ variant_image_url }}"
+                        data-url="{{ product.url }}?variant={{ variant.id }}"
+                        data-available="{{ variant.available }}"
+                        {% if current_variant and variant.id == current_variant.id %}checked{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                      <span class="fp-flavor__inner">
+                        {%- if block.settings.show_swatch -%}
+                          <span class="fp-flavor__swatch" aria-hidden="true">
+                            {%- if variant_thumb != blank -%}
+                              <img src="{{ variant_thumb }}" width="{{ variant_image.width }}" height="{{ variant_image.height }}" alt="" loading="lazy">
+                            {%- endif -%}
+                          </span>
+                        {%- endif -%}
+                        <span>{{ variant_label }}</span>
+                        {%- unless variant.available -%}
+                          <span class="fp-flavor__sold">{{ 'products.sold_out' | t }}</span>
+                        {%- endunless -%}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <p class="fp-flavor-empty">{{ 'products.select_product' | t }}</p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'quantity' -%}
+            <div class="fp-quantity" {{ block.shopify_attributes }}>
+              <label class="fp-quantity__label" for="FpQty-{{ block.id }}">{{ 'products.quantity' | t }}</label>
+              <input
+                id="FpQty-{{ block.id }}"
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                inputmode="numeric"
+                autocomplete="off"
+              >
+            </div>
+
+          {%- when 'buy_buttons' -%}
+            <div class="fp-buybuttons-wrap" {{ block.shopify_attributes }}>
+              {%- if product != blank and product.available and current_variant != blank -%}
+                <div class="fp-buybuttons">
+                  <button class="fp-btn fp-btn--lime" type="submit" data-fp-add>
+                    {{ block.settings.add_label }}
+                    {%- if block.settings.show_price -%}
+                      <span class="fp-btn__price" data-fp-button-price>{{ current_variant.price | money }}</span>
+                    {%- endif -%}
+                  </button>
+                  <button class="fp-btn fp-btn--outline" type="submit" name="return_to" value="/checkout" data-fp-buy-now>
+                    {{ block.settings.buy_label }}
+                  </button>
+                </div>
+              {%- else -%}
+                <div class="fp-buybuttons">
+                  <button class="fp-btn fp-btn--lime" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+                  <button class="fp-btn fp-btn--outline" type="button" disabled>{{ block.settings.buy_label }}</button>
+                </div>
+              {%- endif -%}
+              <p class="fp-status" data-fp-status role="status" aria-live="polite"></p>
+            </div>
+
+          {%- when 'note' -%}
+            <div class="fp-note" {{ block.shopify_attributes }}>
+              {% render 'icon', name: 'check' %}
+              <span>{{ block.settings.text }}</span>
+            </div>
+
+          {%- when 'accordion' -%}
+            <details class="fp-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="fp-accordion__summary">
+                <span>{{ block.settings.heading }}</span>
+                <span class="fp-accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
+              </summary>
+              <div class="fp-accordion__body rte">{{ block.settings.content }}</div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- capture art_blocks -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'can' -%}
+            {%- liquid
+              assign can_image = current_variant.featured_image | default: product.featured_image
+              if can_image != blank
+                assign can_texture = can_image | image_url: width: 1000
+              else
+                assign can_texture = 'can-texture.webp' | asset_url
+              endif
+              assign can_fallback = block.settings.fallback
+              if can_fallback != blank
+                assign can_fallback_url = can_fallback | image_url: width: 800
+                assign can_fallback_width = can_fallback.width
+                assign can_fallback_height = can_fallback.height
+              else
+                assign can_fallback_url = 'can-fallback.png' | asset_url
+                assign can_fallback_width = 389
+                assign can_fallback_height = 668
+              endif
+              assign can_alt = block.settings.alt | default: product.title
+            -%}
+            <can-3d
+              class="can-3d fp-can"
+              style="--can-height: {{ block.settings.height }}px;"
+              data-texture="{{ can_texture }}"
+              data-spin="{{ block.settings.intro_spin }}"
+              data-drag="{{ block.settings.drag }}"
+              data-yaw="{{ block.settings.base_yaw }}"
+              data-pitch="{{ block.settings.pitch }}"
+              data-spin-duration="{{ block.settings.spin_duration }}"
+              data-spin-amount="{{ block.settings.spin_amount }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.glow -%}
+                <span class="can-3d__glow" aria-hidden="true"></span>
+              {%- endif -%}
+              <canvas class="can-3d__canvas" aria-hidden="true"></canvas>
+              <img
+                class="can-3d__fallback"
+                src="{{ can_fallback_url }}"
+                {% if can_fallback != blank %}
+                  srcset="{{ can_fallback | image_url: width: 400 }} 400w, {{ can_fallback | image_url: width: 800 }} 800w"
+                  sizes="(min-width: 980px) 50vw, 100vw"
+                {% endif %}
+                width="{{ can_fallback_width }}"
+                height="{{ can_fallback_height }}"
+                alt="{{ can_alt | escape }}"
+                loading="lazy"
+              >
+            </can-3d>
+
+          {%- when 'badge' -%}
+            <div
+              class="fp-badge"
+              style="
+                --fp-badge-size: {{ block.settings.size }}px;
+                --fp-badge-rotation: {{ block.settings.rotation }}deg;
+                --fp-badge-bg: {{ block.settings.background }};
+                --fp-badge-color: {{ block.settings.text_color }};
+              "
+              {{ block.shopify_attributes }}
+            >
+              <span class="fp-badge__label">{{ block.settings.label }}</span>
+              <span class="fp-badge__emphasis">{{ block.settings.emphasis }}</span>
+            </div>
+
+          {%- when 'callout' -%}
+            <div
+              class="fp-callout"
+              style="
+                --fp-callout-bg: {{ block.settings.background }};
+                --fp-callout-color: {{ block.settings.text_color }};
+              "
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- if product != blank -%}
+      <form
+        action="{{ routes.cart_add_url }}"
+        method="post"
+        class="fp__form"
+        accept-charset="UTF-8"
+      >
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        {%- unless has_flavor -%}
+          {%- if current_variant != blank -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {%- endif -%}
+        {%- endunless -%}
+        <div class="fp__head">{{ head_blocks }}</div>
+        <div class="fp__buy">{{ buy_blocks }}</div>
+      </form>
+    {%- else -%}
+      <div class="fp__form">
+        <div class="fp__head">{{ head_blocks }}</div>
+        <div class="fp__buy">{{ buy_blocks }}</div>
+      </div>
+    {%- endif -%}
+
+    <div class="fp__art">
+      <div class="fp__halo-wrap" aria-hidden="true">
+        {% render 'pixel-halo' %}
+      </div>
+      {{ art_blocks }}
+    </div>
+  </featured-product>
+</section>
+
+<script type="module" src="{{ 'product-form.js' | asset_url }}"></script>
+<script type="module" src="{{ 'can-3d.js' | asset_url }}"></script>
+
+{% stylesheet %}
+.fp {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--fp-padding-top) var(--fp-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-body);
+}
+
+.fp__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.fp__form {
+  display: contents;
+}
+
+.fp__head {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.fp__buy {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.fp__art {
+  position: relative;
+  order: 2;
+  display: grid;
+  place-items: center;
+  min-height: var(--fp-art-height);
+}
+
+.fp-eyebrow-wrap,
+.fp-title-wrap,
+.fp-pricerow,
+.fp-lede {
+  position: relative;
+  z-index: 1;
+}
+
+.fp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fp-dot {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-body);
+}
+
+.fp-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-lg);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--font-heading-tracking);
+  text-transform: var(--font-heading-transform);
+}
+
+.fp-pricerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.fp-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: 1;
+}
+
+.fp-price > span {
+  font-size: var(--type-md);
+  letter-spacing: var(--font-heading-tracking);
+}
+
+.fp-price small {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  font-weight: 400;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.fp-compare {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  text-decoration: line-through;
+}
+
+.fp-compare[hidden] {
+  display: none;
+}
+
+.fp-pack {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fp-lede {
+  max-width: 46ch;
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.fp-lede p {
+  margin: 0;
+}
+
+.fp-label {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fp-flavors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+}
+
+.fp-flavor {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.fp-flavor__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  line-height: 1.2;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.fp-flavor:hover .fp-flavor__inner {
+  border-color: var(--color-outline);
+}
+
+.fp-flavor input:checked + .fp-flavor__inner {
+  background: var(--color-button-background);
+  color: var(--color-button-label);
+  border-color: var(--color-button-background);
+  font-weight: 500;
+}
+
+.fp-flavor input:focus-visible + .fp-flavor__inner {
+  outline: var(--focus-width) var(--focus-style) var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.fp-flavor input:disabled + .fp-flavor__inner {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fp-flavor__swatch {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.fp-flavor__swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fp-flavor__sold {
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+}
+
+.fp-flavor-empty {
+  margin-block-start: var(--space-xs);
+  color: var(--color-text-subtle);
+  font-size: var(--type-body);
+}
+
+.fp-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.fp-quantity__label {
+  color: var(--color-text-subtle);
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fp-quantity input {
+  width: var(--space-3xl);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1;
+}
+
+.fp-buybuttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.fp-btn {
+  display: inline-flex;
+  flex: 1 1 148px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-size: var(--type-button);
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.fp-btn--lime {
+  background: var(--color-button-background);
+  color: var(--color-button-label);
+  border-color: var(--color-button-background);
+}
+
+.fp-btn--lime:hover {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
+}
+
+.fp-btn--outline {
+  background: transparent;
+  color: var(--color-outline);
+  border-color: var(--color-outline);
+}
+
+.fp-btn--outline:hover {
+  background: var(--color-surface-soft);
+}
+
+.fp-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fp-btn__price {
+  font-weight: 600;
+}
+
+.fp-status {
+  min-height: 1.2em;
+  margin-block-start: var(--space-xs);
+  color: var(--color-text-subtle);
+  font-size: var(--type-tiny);
+  line-height: 1.4;
+}
+
+.fp-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  color: var(--color-text-subtle);
+  font-size: var(--type-micro);
+  line-height: 1.5;
+}
+
+.fp-note .icon {
+  margin-block-start: 0.15em;
+}
+
+.fp-accordion {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.fp-accordion:last-of-type {
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.fp-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--type-accordion);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  line-height: 1.1;
+  letter-spacing: var(--font-heading-tracking);
+}
+
+.fp-accordion__icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  flex: none;
+  border: var(--border-width) solid var(--color-outline);
+  border-radius: 50%;
+  color: var(--color-outline);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.fp-accordion[open] .fp-accordion__icon {
+  transform: rotate(45deg);
+  background: var(--color-button-background);
+  color: var(--color-button-label);
+  border-color: var(--color-button-background);
+}
+
+.fp-accordion__body {
+  padding-block-end: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--type-lede);
+  line-height: var(--body-line-height);
+}
+
+.fp-accordion__body p {
+  margin: 0;
+}
+
+.fp__halo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--color-heading);
+}
+
+.fp-halo {
+  width: 118%;
+  height: auto;
+}
+
+.fp-can {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: min(var(--can-height), 56svh);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  transform: rotate(-16deg) translateY(-2%);
+}
+
+.fp-badge {
+  position: absolute;
+  z-index: 3;
+  top: 4%;
+  right: 2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--fp-badge-size);
+  height: var(--fp-badge-size);
+  padding: var(--space-3xs);
+  border-radius: 50%;
+  background: var(--fp-badge-bg);
+  color: var(--fp-badge-color);
+  text-align: center;
+  transform: rotate(var(--fp-badge-rotation));
+}
+
+.fp-badge__label {
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fp-badge__emphasis {
+  font-family: var(--font-heading);
+  font-size: var(--type-micro);
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.fp-callout {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 1%;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--fp-callout-bg);
+  color: var(--fp-callout-color);
+  font-family: var(--font-body);
+  font-size: var(--type-tiny);
+  letter-spacing: var(--tracking-micro);
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 980px) {
+  .fp__inner {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head art"
+      "buy art";
+    align-items: start;
+    column-gap: var(--space-2xl);
+    row-gap: var(--space-md);
+  }
+
+  .fp__head {
+    grid-area: head;
+    order: 0;
+  }
+
+  .fp__buy {
+    grid-area: buy;
+    order: 0;
+  }
+
+  .fp__art {
+    grid-area: art;
+    order: 0;
+    align-self: stretch;
+    min-height: var(--fp-art-height);
+  }
+
+  .fp-can {
+    height: min(var(--can-height), 54svh);
+  }
+
+  .fp-badge {
+    top: 3%;
+    right: 4%;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.featured_product.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.featured_product.settings.product.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.featured_product.settings.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "art_height",
+      "min": 400,
+      "max": 760,
+      "step": 10,
+      "unit": "px",
+      "label": "t:sections.featured_product.settings.art_height.label",
+      "default": 620
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.featured_product.settings.padding_top.label",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.featured_product.settings.padding_bottom.label",
+      "default": 110
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "t:sections.featured_product.blocks.eyebrow.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.featured_product.blocks.eyebrow.settings.text.label",
+          "default": "Featured collection / No. 01"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dot",
+          "label": "t:sections.featured_product.blocks.eyebrow.settings.show_dot.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.featured_product.blocks.title.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:sections.featured_product.blocks.title.settings.heading.label",
+          "default": "Cucumber Lime<br><em>Calm</em>"
+        },
+        {
+          "type": "select",
+          "id": "tag",
+          "label": "t:sections.featured_product.blocks.title.settings.tag.label",
+          "options": [
+            { "value": "h2", "label": "t:sections.featured_product.blocks.title.settings.tag.options.h2" },
+            { "value": "h3", "label": "t:sections.featured_product.blocks.title.settings.tag.options.h3" }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "t:sections.featured_product.blocks.price.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "placeholder_price",
+          "label": "t:sections.featured_product.blocks.price.settings.placeholder_price.label",
+          "default": "$7.99"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.featured_product.blocks.price.settings.note.label",
+          "default": "ea · 355ml"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pack_note",
+          "label": "t:sections.featured_product.blocks.price.settings.show_pack_note.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "pack_note",
+          "label": "t:sections.featured_product.blocks.price.settings.pack_note.label",
+          "default": "4-pack $27.99"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.featured_product.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.featured_product.blocks.text.settings.text.label",
+          "default": "<p>Cucumber, lime, and a whisper of mint. Crisp, clean, and built for slow afternoons — five milligrams of calm in every can.</p>"
+        }
+      ]
+    },
+    {
+      "type": "flavor_switcher",
+      "name": "t:sections.featured_product.blocks.flavor_switcher.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.featured_product.blocks.flavor_switcher.settings.heading.label",
+          "default": "Choose a flavor"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_swatch",
+          "label": "t:sections.featured_product.blocks.flavor_switcher.settings.show_swatch.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "t:sections.featured_product.blocks.quantity.name"
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.featured_product.blocks.buy_buttons.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "t:sections.featured_product.blocks.buy_buttons.settings.add_label.label",
+          "default": "Add to cart"
+        },
+        {
+          "type": "text",
+          "id": "buy_label",
+          "label": "t:sections.featured_product.blocks.buy_buttons.settings.buy_label.label",
+          "default": "Buy now"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "t:sections.featured_product.blocks.buy_buttons.settings.show_price.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "t:sections.featured_product.blocks.note.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.featured_product.blocks.note.settings.text.label",
+          "default": "Ships chilled. Free shipping over $60. Lab tested, always."
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "t:sections.featured_product.blocks.accordion.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.featured_product.blocks.accordion.settings.heading.label",
+          "default": "What’s inside"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.featured_product.blocks.accordion.settings.content.label",
+          "default": "<p>Carbonated water, cucumber essence, cold-pressed lime, botanical blend (mint, basil, coriander), hemp-derived THC (5mg), broad-spectrum CBD (25mg), monk fruit. Nothing artificial — ever.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "t:sections.featured_product.blocks.accordion.settings.open_by_default.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "can",
+      "name": "t:sections.featured_product.blocks.can.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "fallback",
+          "label": "t:sections.featured_product.blocks.can.settings.fallback.label",
+          "info": "t:sections.featured_product.blocks.can.settings.fallback.info"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "t:sections.featured_product.blocks.can.settings.alt.label"
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "min": 300,
+          "max": 600,
+          "step": 10,
+          "unit": "px",
+          "label": "t:sections.featured_product.blocks.can.settings.height.label",
+          "default": 500
+        },
+        {
+          "type": "checkbox",
+          "id": "intro_spin",
+          "label": "t:sections.featured_product.blocks.can.settings.intro_spin.label",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "spin_duration",
+          "min": 2,
+          "max": 12,
+          "step": 0.5,
+          "unit": "s",
+          "label": "t:sections.featured_product.blocks.can.settings.spin_duration.label",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "spin_amount",
+          "min": 0.2,
+          "max": 3.1,
+          "step": 0.1,
+          "label": "t:sections.featured_product.blocks.can.settings.spin_amount.label",
+          "default": 0.9
+        },
+        {
+          "type": "checkbox",
+          "id": "drag",
+          "label": "t:sections.featured_product.blocks.can.settings.drag.label",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "base_yaw",
+          "min": -3.1,
+          "max": 3.1,
+          "step": 0.1,
+          "label": "t:sections.featured_product.blocks.can.settings.base_yaw.label",
+          "default": -0.6
+        },
+        {
+          "type": "range",
+          "id": "pitch",
+          "min": -0.5,
+          "max": 0.5,
+          "step": 0.1,
+          "label": "t:sections.featured_product.blocks.can.settings.pitch.label",
+          "default": -0.1
+        },
+        {
+          "type": "checkbox",
+          "id": "glow",
+          "label": "t:sections.featured_product.blocks.can.settings.glow.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "t:sections.featured_product.blocks.badge.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.featured_product.blocks.badge.settings.label.label",
+          "default": "serve"
+        },
+        {
+          "type": "text",
+          "id": "emphasis",
+          "label": "t:sections.featured_product.blocks.badge.settings.emphasis.label",
+          "default": "ice cold"
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "min": 56,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "label": "t:sections.featured_product.blocks.badge.settings.size.label",
+          "default": 88
+        },
+        {
+          "type": "range",
+          "id": "rotation",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "deg",
+          "label": "t:sections.featured_product.blocks.badge.settings.rotation.label",
+          "default": 8
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "t:sections.featured_product.blocks.badge.settings.background.label",
+          "default": "#153304"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:sections.featured_product.blocks.badge.settings.text_color.label",
+          "default": "#DAF93F"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "name": "t:sections.featured_product.blocks.callout.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.featured_product.blocks.callout.settings.text.label",
+          "default": "5mg THC · 25mg CBD"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "t:sections.featured_product.blocks.callout.settings.background.label",
+          "default": "#153304"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:sections.featured_product.blocks.callout.settings.text_color.label",
+          "default": "#DAF93F"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "t:sections.featured_product.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "art_height": 620,
+        "padding_top": 100,
+        "padding_bottom": 110
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Featured collection / No. 01",
+            "show_dot": true
+          }
+        },
+        {
+          "type": "title",
+          "settings": {
+            "heading": "Cucumber Lime<br><em>Calm</em>",
+            "tag": "h2"
+          }
+        },
+        {
+          "type": "price",
+          "settings": {
+            "placeholder_price": "$7.99",
+            "note": "ea · 355ml",
+            "show_pack_note": true,
+            "pack_note": "4-pack $27.99"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>Cucumber, lime, and a whisper of mint. Crisp, clean, and built for slow afternoons — five milligrams of calm in every can.</p>"
+          }
+        },
+        {
+          "type": "flavor_switcher",
+          "settings": {
+            "heading": "Choose a flavor",
+            "show_swatch": true
+          }
+        },
+        {
+          "type": "quantity"
+        },
+        {
+          "type": "buy_buttons",
+          "settings": {
+            "add_label": "Add to cart",
+            "buy_label": "Buy now",
+            "show_price": true
+          }
+        },
+        {
+          "type": "note",
+          "settings": {
+            "text": "Ships chilled. Free shipping over $60. Lab tested, always."
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "What’s inside",
+            "content": "<p>Carbonated water, cucumber essence, cold-pressed lime, botanical blend (mint, basil, coriander), hemp-derived THC (5mg), broad-spectrum CBD (25mg), monk fruit. Nothing artificial — ever.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "The numbers",
+            "content": "<p>Serving 355 ml · Calories 35 · Sugar 2 g · THC 5 mg · CBD 25 mg · Alcohol 0%</p>",
+            "open_by_default": false
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "How it hits",
+            "content": "<p>A gentle, social lift that shows up in about 20 minutes and settles into a soft body buzz. Start with half a can if it’s your first rodeo. Effects can last 4–6 hours.</p>",
+            "open_by_default": false
+          }
+        },
+        {
+          "type": "can",
+          "settings": {
+            "fallback": "",
+            "alt": "Can of Cannapop sparkling THC soda",
+            "height": 500,
+            "intro_spin": false,
+            "spin_duration": 6,
+            "spin_amount": 0.9,
+            "drag": true,
+            "base_yaw": -0.6,
+            "pitch": -0.1,
+            "glow": true
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "label": "serve",
+            "emphasis": "ice cold",
+            "size": 88,
+            "rotation": 8,
+            "background": "#153304",
+            "text_color": "#DAF93F"
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "text": "5mg THC · 25mg CBD",
+            "background": "#153304",
+            "text_color": "#DAF93F"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

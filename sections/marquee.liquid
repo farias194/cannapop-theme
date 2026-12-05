@@ -1,0 +1,227 @@
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="marquee{% if section.settings.pause_on_hover %} marquee--pause{% endif %}{% if request.design_mode %} is-design-mode{% endif %}"
+    style="
+      --marquee-duration: {{ section.settings.speed }}s;
+      --marquee-direction: {{ section.settings.direction }};
+      --marquee-padding: {{ section.settings.padding_block }}px;
+    "
+    {{ section.shopify_attributes }}
+  >
+    <div class="marquee__track">
+      <div class="marquee__group">
+        {%- for block in section.blocks -%}
+          <span class="marquee__item" {{ block.shopify_attributes }}>
+            {{ block.settings.text }}
+            {%- case section.settings.separator -%}
+              {%- when 'star' -%}
+                {% render 'icon', name: 'star', icon_class: 'marquee__separator' %}
+              {%- when 'dot' -%}
+                <span class="marquee__dot" aria-hidden="true"></span>
+              {%- when 'slash' -%}
+                <span class="marquee__slash" aria-hidden="true">/</span>
+            {%- endcase -%}
+          </span>
+        {%- endfor -%}
+      </div>
+
+      <div class="marquee__group" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          <span class="marquee__item">
+            {{ block.settings.text }}
+            {%- case section.settings.separator -%}
+              {%- when 'star' -%}
+                {% render 'icon', name: 'star', icon_class: 'marquee__separator' %}
+              {%- when 'dot' -%}
+                <span class="marquee__dot"></span>
+              {%- when 'slash' -%}
+                <span class="marquee__slash">/</span>
+            {%- endcase -%}
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+.marquee {
+  overflow: hidden;
+  padding-block: var(--marquee-padding, var(--space-sm));
+  background: var(--color-background);
+  color: var(--color-heading);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+
+.marquee--pause:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding-inline-end: var(--space-2xl);
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  font-family: var(--font-heading);
+  font-size: var(--type-body);
+  font-weight: var(--font-heading-weight);
+  font-variation-settings: var(--font-heading-variation);
+  letter-spacing: var(--font-heading-tracking);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marquee__separator {
+  width: 0.7em;
+  height: 0.7em;
+  opacity: 0.8;
+}
+
+.marquee__dot {
+  width: 0.38em;
+  height: 0.38em;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.marquee__slash {
+  font-family: var(--font-body);
+  font-size: 0.8em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+html.shopify-design-mode .marquee__track,
+.marquee.is-design-mode .marquee__track,
+html[data-animations="false"] .marquee__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    flex-wrap: wrap;
+    width: auto;
+    animation: none;
+    transform: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    row-gap: var(--space-xs);
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.marquee.settings.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "unit": "s",
+      "label": "t:sections.marquee.settings.speed.label",
+      "default": 38
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:sections.marquee.settings.direction.label",
+      "options": [
+        { "value": "normal", "label": "t:sections.marquee.settings.direction.options.left" },
+        { "value": "reverse", "label": "t:sections.marquee.settings.direction.options.right" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "t:sections.marquee.settings.separator.label",
+      "options": [
+        { "value": "star", "label": "t:sections.marquee.settings.separator.options.star" },
+        { "value": "dot", "label": "t:sections.marquee.settings.separator.options.dot" },
+        { "value": "slash", "label": "t:sections.marquee.settings.separator.options.slash" },
+        { "value": "none", "label": "t:sections.marquee.settings.separator.options.none" }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "t:sections.marquee.settings.pause_on_hover.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.marquee.settings.padding_block.label",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.marquee.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.marquee.blocks.text.settings.text.label",
+          "default": "Small batch"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.marquee.presets.name",
+      "blocks": [
+        { "type": "text", "settings": { "text": "5MG THC" } },
+        { "type": "text", "settings": { "text": "Real fruit, no fake stuff" } },
+        { "type": "text", "settings": { "text": "Feel-good fizz" } },
+        { "type": "text", "settings": { "text": "No hangover" } },
+        { "type": "text", "settings": { "text": "Small batch" } },
+        { "type": "text", "settings": { "text": "21+" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

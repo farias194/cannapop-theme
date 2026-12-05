@@ -1,0 +1,124 @@
+{%- liquid
+  assign style = block.settings.style | default: 'pill'
+  assign seal_id = 'seal-' | append: block.id
+-%}
+<div
+  class="badge badge--{{ style }}"
+  style="--badge-rotation: {{ block.settings.rotation }}deg; --badge-size: {{ block.settings.size }}px;"
+  data-rotate-ring="{{ block.settings.rotate_ring }}"
+  {{ block.shopify_attributes }}
+>
+  {%- case style -%}
+    {%- when 'pill' -%}
+      {{ block.settings.text }}
+    {%- when 'sticker' -%}
+      {%- if block.settings.eyebrow != blank -%}
+        <span class="badge__eyebrow">{{ block.settings.eyebrow }}</span>
+      {%- endif -%}
+      {%- if block.settings.title != blank -%}
+        <span class="badge__title">{{ block.settings.title }}</span>
+      {%- endif -%}
+      {%- if block.settings.price != blank -%}
+        <span class="badge__price">{{ block.settings.price }}</span>
+      {%- endif -%}
+    {%- when 'seal' -%}
+      <svg class="badge__ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="{{ seal_id }}" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" fill="none"/>
+        </defs>
+        <text>
+          <textPath href="#{{ seal_id }}" startOffset="0">{{ block.settings.ring_text }}</textPath>
+        </text>
+      </svg>
+      <span class="badge__value">{{ block.settings.value }}</span>
+      <span class="badge__suffix">{{ block.settings.suffix }}</span>
+  {%- endcase -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.badge.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.badge.settings.style.label",
+      "info": "t:blocks.badge.settings.style.info",
+      "options": [
+        { "value": "pill", "label": "t:blocks.badge.settings.style.options.pill" },
+        { "value": "sticker", "label": "t:blocks.badge.settings.style.options.sticker" },
+        { "value": "seal", "label": "t:blocks.badge.settings.style.options.seal" }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:blocks.badge.settings.text.label",
+      "default": "5MG THC"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blocks.badge.settings.eyebrow.label",
+      "default": "No. 01 · in stock"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blocks.badge.settings.title.label",
+      "default": "Cucumber Lime Calm"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "t:blocks.badge.settings.price.label",
+      "default": "$7.99"
+    },
+    {
+      "type": "text",
+      "id": "ring_text",
+      "label": "t:blocks.badge.settings.ring_text.label",
+      "default": "POP · SIP · RELAX · FEEL GOOD ·"
+    },
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:blocks.badge.settings.value.label",
+      "default": "5"
+    },
+    {
+      "type": "text",
+      "id": "suffix",
+      "label": "t:blocks.badge.settings.suffix.label",
+      "default": "MG"
+    },
+    {
+      "type": "range",
+      "id": "rotation",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "unit": "deg",
+      "label": "t:blocks.badge.settings.rotation.label",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "min": 56,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "t:blocks.badge.settings.size.label",
+      "default": 86
+    },
+    {
+      "type": "checkbox",
+      "id": "rotate_ring",
+      "label": "t:blocks.badge.settings.rotate_ring.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

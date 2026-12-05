@@ -1,0 +1,39 @@
+{%- comment -%}
+  Font faces for the Shopify body font, the optional Shopify heading font,
+  and the self-hosted Fraunces variable font used by the demo's display type.
+{%- endcomment -%}
+
+{%- if settings.use_custom_heading_font -%}
+  @font-face {
+    font-family: "Cannapop Display";
+    src: url({{ 'fraunces-variable.woff2' | asset_url }}) format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Cannapop Display";
+    src: url({{ 'fraunces-italic-variable.woff2' | asset_url }}) format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+{%- else -%}
+  {{ settings.type_header_font | font_face: font_display: 'swap' }}
+  {%- assign heading_italic = settings.type_header_font | font_modify: 'style', 'italic' -%}
+  {%- if heading_italic -%}
+    {{ heading_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+{%- endif -%}
+
+{{ settings.type_body_font | font_face: font_display: 'swap' }}
+
+{%- assign body_bold = settings.type_body_font | font_modify: 'weight', 'bold' -%}
+{%- if body_bold -%}
+  {{ body_bold | font_face: font_display: 'swap' }}
+{%- endif -%}
+
+{%- assign body_italic = settings.type_body_font | font_modify: 'style', 'italic' -%}
+{%- if body_italic -%}
+  {{ body_italic | font_face: font_display: 'swap' }}
+{%- endif -%}
